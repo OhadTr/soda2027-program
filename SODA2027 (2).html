@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width" name="viewport"/>
+<title>SODA 2027</title>
+<style>table{margin-left:auto;margin-right:auto;border-collapse:collapse;table-layout:fixed;width:900pt}
+.paper-title{color:Blue;font-weight:700}
+.author{color:black;font-size:10pt;font-style:italic;font-family:Calibri,sans-serif}
+.conf-title,.conf-time,.session-time,.paper,.session-title,.conf-day,.conf-event,.conf-meal,.keynote{padding:3pt;color:black;font-family:Calibri,sans-serif;border:.5pt solid #666;vertical-align:top}
+.conf-title{font-size:18pt;font-weight:700;background:#ACB9CA;text-align:center;vertical-align:middle}
+.conf-time{width:55pt;font-size:11pt;font-weight:600;text-align:center;vertical-align:middle}
+.session-time{width:55pt;font-size:10pt;font-weight:700;text-align:center;vertical-align:middle;background:#f0f0f0}
+.paper{font-size:10pt;text-align:left}
+.session-title{font-size:9pt;font-weight:700;text-align:center;vertical-align:middle;background:#CFE2F3}
+.conf-day{font-size:14pt;font-weight:700;text-align:center;vertical-align:middle;background:#F4CCCC}
+.conf-event{font-size:10pt;font-weight:600;text-align:center;vertical-align:middle;background:#CFE2F3}
+.conf-meal{font-size:10pt;font-weight:700;text-align:center;vertical-align:middle;background:#D9EAD3}
+.keynote{font-size:10pt;font-weight:600;text-align:center;vertical-align:middle;background:#FFF2CC}
+.room{font-size:7pt;color:#666;font-weight:normal}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+/* Click-to-select styles */
+.paper.selectable{cursor:pointer;transition:background-color 0.15s}
+.paper.selectable:hover{background-color:#f5f5f5}
+.paper.selected{background-color:#e8e8e8 !important}
+/* Click-to-select styles */
+.paper.selectable{cursor:pointer;transition:background-color 0.15s}
+.paper.selectable:hover{background-color:#f5f5f5}
+.paper.selected{background-color:#e0e0e0 !important}
+
+/* Two-tier selection support */
+.paper.tier2{background-color:#fff7b2 !important}
+#tier-toggle-container{position:sticky;bottom:0;left:0;right:0;background:#ffffffcc;backdrop-filter:blur(4px);padding:10px 0;border-top:1px solid #ddd;z-index:9999}
+.tier-toggle{font-size:11pt;padding:8px 14px;border:1px solid #888;border-radius:6px;background:#f6f6f6;cursor:pointer}
+.tier-toggle.pressed{background:#dfe8ff;border-color:#4b6bff}
+
+/* Split cells (two talks in one time slot) */
+.paper-container{font-size:10pt;text-align:left;padding:0;color:black;font-family:Calibri,sans-serif;border:.5pt solid #666;vertical-align:top}
+.paper-split{width:100%;border-collapse:collapse;table-layout:fixed}
+.paper-split td.paper{border:0;padding:3pt;vertical-align:top}
+.paper-split tr+tr td.paper{border-top:.5pt solid #666}
+</style>
+</head>
+<body>
+<table>
+<colgroup><col style="width:55pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/><col style="width:14pt"/></colgroup>
+<tr><td class="conf-title" colspan="61">SODA 2027 — 38th ACM-SIAM Symposium on Discrete Algorithms<br/><span style="font-size:10pt;font-weight:normal">January 24–27, 2027 · Philadelphia, USA</span></td></tr>
+<tr><td class="conf-time"></td><td class="conf-day" colspan="60">Saturday, January 23</td></tr>
+<tr><td class="conf-time">5:00 PM</td><td class="conf-event" colspan="60">Registration</td></tr>
+<tr><td class="conf-time">6:00 PM</td><td class="conf-event" colspan="60">Welcome Reception</td></tr>
+<tr><td class="conf-time"></td><td class="conf-day" colspan="60">Sunday, January 24</td></tr>
+<tr><td class="conf-time">8:00 AM</td><td class="conf-event" colspan="60">Registration</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-meal" colspan="60">Continental Breakfast</td></tr>
+<tr>
+<td class="session-time">9:00 AM - 11:00 AM</td>
+<td class="session-title" colspan="15">CP1 SODA: Algorithmic Game Theory<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP2 SODA: Computational Geometry<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP3 SODA: Graph Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP4 SODA: Matroids and Submodular Optimization<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:00</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166223" target="_blank">Welfare Approximation in Multilateral Trade</a><br/><span class="author">Aadityan Ganesh, Princeton University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166134" target="_blank">Triangle Covers of Polygons: Approximation Algorithms and Complexity</a><br/><span class="author">Linda Kleist and Lena Scherzer, Universität Hamburg, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166019" target="_blank">Fault-Tolerant Connectivity and Distance Oracles Below the $n \cdot F$ Barrier</a><br/><span class="author">Sanjeev Khanna, University of Pennsylvania, U.S.; Christian Konrad, University of Bristol, United Kingdom; Aaron Putterman, Harvard University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166228" target="_blank">Chasing Submodular Objectives, and Submodular Maximization via Cutting Planes</a><br/><span class="author">Niv Buchbinder, Tel Aviv University, Israel; Joseph (Seffi) Naor and David Wajc, Technion Israel Institute of Technology, Israel</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:20</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165847" target="_blank">The Complexity of Min-Max Optimization for Quadratic Polynomials</a><br/><span class="author">Martino Bernasconi, Bocconi University, Italy; Matteo Castiglioni, Politecnico di Milano, Italy; Andrea Celli, Bocconi University, Italy; Alexandros Hollender, Technische Universität München, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166023" target="_blank">High-Precision Lewis Weights Via the Ball–Barthe Inequality</a><br/><span class="author">Li Chen, Independent, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166136" target="_blank">Space-Optimal Sensitivity Oracles for Single-Source Mincuts</a><br/><span class="author">Koustav Bhanja, Merav Parter, and Asaf Petruschka, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166105" target="_blank">Dynamic Contention Resolution Schemes</a><br/><span class="author">Moran Feldman, University of Haifa, Israel; Gregory Kehne, Washington University in St. Louis and UT Austin, U.S.; Roie Levin, Tel Aviv University, Israel; Sherry Sarkar, Carnegie Mellon University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:40</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166201" target="_blank">Improved Approximation Algorithm for Nash Social Welfare with XOS Valuations</a><br/><span class="author">Emilie R. Rivkin and Samir Khuller, Northwestern University, U.S.; Pooja Kulkarni, University of Chicago, U.S.; Aniket Murhekar, Northwestern University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163812" target="_blank">Deterministic Distance Selection in $O(n^{4/3})$ Time</a><br/><span class="author">Haitao Wang, University of Utah, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165931" target="_blank">Strong Connectivity Oracle for Multiple Failures Via Rooted Flow-Augmentation</a><br/><span class="author">Benyu Wang, University of Michigan, U.S.; Aditya Anand, Max Planck Institute for Informatics, Germany; Thatchaphol Saranurak, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166263" target="_blank">Submodular Maximization over Many Matroids Via Ordered Local Search</a><br/><span class="author">Théophile F. Thiery, ETH Zurich, Switzerland; Singer Neta, École Polytechnique Fédérale de Lausanne, Switzerland</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:00</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166267" target="_blank">Improved Combinatorial Auctions with and without Samples</a><br/><span class="author">Sahil Singla, Georgia Institute of Technology, U.S.; Aviad Rubinstein, Stanford University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166297" target="_blank">Validity, Sparse Holes, and Breadth in Language Generation: Banach Density, Topology, and Geometry</a><br/><span class="author">Fan Wei, Duke University, U.S.; Jon M. Kleinberg, Cornell University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166131" target="_blank">An Optimal Structure for All-Pairs Nearest Mincuts and Sensitivity Oracles for Edge Insertions</a><br/><span class="author">Koustav Bhanja, Yotam Kenneth-Mordoch, and Asaf Petruschka, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166205" target="_blank">Simple and Almost Non-Adaptive 1/2-Approximation for Matroid Prophet Inequalities</a><br/><span class="author">Sina Kalantarzadeh, University of Bonn, Germany; Kanstantsin Pashkovich, University of Waterloo, Canada</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:20</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164060" target="_blank">Optimal Auction Design for Constrained Buyers</a><br/><span class="author">Batya Berzack, Rotem Oshman, and Inbal Talgam-Cohen, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163811" target="_blank">Implicit Additively Weighted Geodesic Voronoi Diagrams and Applications</a><br/><span class="author">Bruce W. Brewer and Haitao Wang, University of Utah, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166125" target="_blank">Incremental Exact Vertex Connectivity</a><br/><span class="author">Daniel Rutschmann, Felix Adena, Monika Henzinger, and Christoph Kern, Institute of Science and Technology Austria, Austria</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164158" target="_blank">Semi-Streaming Algorithms for Submodular Maximization under Random Arrival Order</a><br/><span class="author">Niv Buchbinder, Tel Aviv University, Israel; Moran Feldman, University of Haifa, Israel; Siyue Liu and Sherry Sarkar, Carnegie Mellon University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:40</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166107" target="_blank">Constant-Competitive Online Selfish Load Balancing</a><br/><span class="author">Enze Sun, Shanghai University of Finance and Economics, China; Wenqian Wang, Shanghai Jiaotong University, China; Chenyang Xu, East China Normal University, China; Yuhao Zhang, Shanghai Jiaotong University, China; Jiahao Zhao, University of Hong Kong, China</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164157" target="_blank">On Linear-Size Guillotine-Separable Subsets of Fat Convex Objects, Disks, and Squares</a><br/><span class="author">Mark de Berg, Eindhoven University of Technology, Netherlands; Debajyoti Kar and Arindam Khan, Indian Institute of Science, Bengaluru, India; Rudrayan Kundu, ISI Kolkata, India</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164130" target="_blank">Fully Dynamic Edge Connectivity in $\tilde{O}(n^{12/13})$ Time</a><br/><span class="author">Yotam Kenneth-Mordoch and Robert Krauthgamer, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163833" target="_blank">The Power of Sampling for Finding Far-Apart Bases in Matroids</a><br/><span class="author">Mayank Goswami, Queens College, CUNY, U.S.; Vasilis Livanos, University of Southern California, U.S.; Pasin Manurangsi, Google Research, Thailand; Arturo Merino, University of Chile, Chile; Gibeom Park, City College of New York, U.S.; Adarsh Srinivasan, Rutgers University, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">11:00 AM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr><td class="conf-time">11:25 AM</td><td class="keynote" colspan="60">IP1 AI × Math × Science: Guiding the Next Frontier of Mathematical Discovery and Verification<br/><i>Vincent Cohen-Addad (Google DeepMind, U.S.)</i></td></tr>
+<tr><td class="conf-time">12:25 PM</td><td class="conf-meal" colspan="60">Lunch</td></tr>
+<tr>
+<td class="session-time">1:55 PM - 3:55 PM</td>
+<td class="session-title" colspan="15">CP6 SODA: Algebraic Methods<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP7 SODA: Data Structures<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP8 SODA: Discrete and Random Structures<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP9 SODA: Online Algorithms<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">1:55</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166029" target="_blank">The Rhythm of the Tiles: Narrow and Low Temperature Computation and Simulation in Synchronous Tile Self-Assembly</a><br/><span class="author">Florent Becker, Universite d'Orleans, France; Phillip A. Drake and Benjamin Durbin, University of Arkansas, U.S.; Nicolas Ollinger, Universite d'Orleans, France; Brent Orlina and Matthew Patitz, University of Arkansas, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166194" target="_blank">Nearly Tight Lower Bound for Range Minimum Query Via Probe-by-Probe Information Accounting</a><br/><span class="author">Mingmou Liu, Nanjing University, China</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164078" target="_blank">Counting Tight Hamilton Cycles In Dirac Hypergraphs</a><br/><span class="author">Felix Joos, Universität Heidelberg, Germany; Xinyue Xie, Heidelberg University, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164146" target="_blank">Competitive Online Clustering with Movement Cost</a><br/><span class="author">Christian Coester, University of Oxford, United Kingdom; Yichen Huang and Michael Mitzenmacher, Harvard University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:15</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164067" target="_blank">Near-Optimal Parallel M-Matrix Scaling</a><br/><span class="author">Chih-Hung Liu, National Taiwan University, Taiwan; Aaron Sidford and Ta-Wei Tu, Stanford University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165705" target="_blank">Selection Under Partial Information</a><br/><span class="author">Benjamin A. Berendsohn, Max Planck Institute for Informatics, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166047" target="_blank">The Independence Number of Uncrowded Hypergraphs: Bounds Matching the Shattering Threshold</a><br/><span class="author">Abhishek Dhawan, Abhishek Methuku, and Minh-Quan Vo, University of Illinois Urbana-Champaign, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164145" target="_blank">The Power of Arrival Times in Random-Order Online Facility Location</a><br/><span class="author">Yichen Huang, Harvard University, U.S.; Shaofeng Jiang, Peking University, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:35</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164119" target="_blank">Dimension-Free Sinkhorn for Optimal Transport: Bypassing Extremal Costs</a><br/><span class="author">Kun He, Renmin University of China, China</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164459" target="_blank">Cell-Probe Lower Bounds and Complexity-Preserving Reductions for Suffix Array Queries</a><br/><span class="author">Dominik Kempa, Stony Brook University, U.S.; Tomasz Kociumaka, Max-Planck Institute for Informatics, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166032" target="_blank">The Reach of Abelian Covers in Hypergraphs</a><br/><span class="author">Joshua Brakensiek and Venkatesan Gurusawmi, University of California, Berkeley, U.S.; Aaron Putterman, Harvard University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165960" target="_blank">Online Geometric Packing Through Online Tsp Scheduling</a><br/><span class="author">Anders Aamand, Rice University, U.S.; Mikkel Abrahamsen and Simon Bartlmae, University of Copenhagen, Denmark; Arindam Khan, Indian Institute of Science, Bengaluru, India; Linda Kleist, Universität Hamburg, Germany; Csaba D. Toth, California State University, Northridge, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:55</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163882" target="_blank">Faster Deterministic Integer Root Finding for Integer Polynomials</a><br/><span class="author">Itamar Nir, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166276" target="_blank">Compressing Sets of Sets with Trepeated Treaps</a><br/><span class="author">William Kuszmaul, Carnegie Mellon University, U.S.; Michael A. Bender, Stony Brook University, U.S.; Bradley Kuszmaul, Dynamic Data Networks, U.S.; Todd L. Veldhuizen, Relational AI, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163803" target="_blank">Fractional Clique Decompositions in Random Hypergraphs</a><br/><span class="author">Felix Joos and Zak Smith, Heidelberg University, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165756" target="_blank">Adaptive Fully Dynamic k-Center Clustering with (Near-)Optimal Worst-Case Guarantees</a><br/><span class="author">Mara Grilnberger, Universitaet Salzburg, Austria; Antonis Skarlatos, University of Warwick, United Kingdom</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:15</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166117" target="_blank">Matrix Identities Are Hard: Fast Blackbox Pit for Noncommutative Exponential-Size Constant-Depth Homogeneous Circuits.</a><br/><span class="author">Foram P. Lakhani and Nitin Saxena, Indian Institute of Technology, Kanpur, India</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166237" target="_blank">Heaps and Their Working Sets</a><br/><span class="author">Bernhard Haeupler, INSAIT, Sofia University “St. Kliment Ohridski", Bulgaria; Richard Hladík and Václav Rozhon, ETH Zurich, Switzerland; Robert Tarjan, Princeton University, U.S.</span></td>
+<td class="paper" colspan="15"></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166281" target="_blank">Spectral Dual Fitting for $k$-Means</a><br/><span class="author">Ruiquan Gao, Stanford University, U.S.; Aditya Anand, Max Planck Institute for Informatics, Germany; Moses Charikar, Stanford University, U.S.; Vincent Cohen-Addad, Google DeepMind, U.S.; Fabrizio Grandoni, IDSIA, Switzerland; Euiwoong Lee, University of Michigan, U.S.; Amatya Sharma, University of Michigan, Ann Arbor, U.S.; Ernest van Wijland, CNRS, Université Paris-Cité, France</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:35</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166132" target="_blank">Deterministic Shift Equivalence Testing for Sparse Polynomials</a><br/><span class="author">Markus Bläser, Saarland University, Germany; Pranjal Dutta, Nanyang Technical University, Singapore; Sagnik Dutta, Max Planck Institute for Informatics, Germany; Gorav Jindal, Universität Regensburg, Germany</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166278" target="_blank">Optimal Time-Space Tradeoff for Dynamic Difference-Encoded Dictionaries</a><br/><span class="author">Yang Hu, Guy Blelloch, William Kuszmaul, Jingxun Liang, and Renfei Zhou, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166253" target="_blank">Far-Apart Erdos-Pósa Property of Long Cycles</a><br/><span class="author">Piotr Micek, Jagiellonian University, Poland; Maria Chudnovsky, Princeton University, U.S.; Vida Dujmovic, University of Ottawa, Canada; Gwenaël Joret, Université Libre de Bruxelles, Belgium; Raj Kaul, Monash University, Australia; Pat Morin, Carleton University, Canada; Alex Scott, Oxford University, United Kingdom</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166302" target="_blank">Fast Sparse $\alpha$-Navigable Graph Construction with Improved Resource Augmentation</a><br/><span class="author">Richard Wen, University of Maryland, College Park, U.S.; Alex Conway, Cornell University, U.S.; Laxman Dhulipala, University of Maryland, College Park, U.S.; Martin Farach-Colton, New York University, U.S.; Ben Landrum, Cornell Tech University, U.S.; Christopher Musco, Yarin Shechter, and Torsten Suel, New York University, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">3:55 PM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr>
+<td class="session-time">4:20 PM - 6:00 PM</td>
+<td class="session-title" colspan="15">CP11 SODA: Graph Algorithms<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP12 SODA: Learning Theory<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP13 SODA: Parallel and Distributed Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="15">CP14 SODA: Quantum Computing<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:20</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166068" target="_blank">Output-Linear Time Enumeration of Potential Maximal Cliques</a><br/><span class="author">Pierre Bergé, Université Grenoble Alpes, France; Vincent Limouzy and Nicolas Schivre, Université Clermont Auvergne, France</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166092" target="_blank">On Language Generation in the Limit with Bounded Memory</a><br/><span class="author">Grigoris Velegkas, Google Research, U.S.; Jon Kleinberg, Cornell University, U.S.; Anay Mehrotra and Amin Saberi, Stanford University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166041" target="_blank">Massively Parallel TSP in General Metric Spaces</a><br/><span class="author">Amir Azarmehr and Soheil Behnezhad, Northeastern University, U.S.; Jakub Lacki, Google Research, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164273" target="_blank">Optimal Quantum State Testing Even with Limited Entanglement</a><br/><span class="author">Chirag Wadhwa, University of Edinburgh, United Kingdom; Sitan Chen, Harvard University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:40</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166062" target="_blank">Near-Linear Time Maximum Clique in Circular Arc Graphs</a><br/><span class="author">Adam Polak, Bocconi University, Italy; Dario Moschetti, Milano University, Italy; Jonas Schmidt, Bocconi University, Italy</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166224" target="_blank">Learning $\mathsf{ac}^0$ under Locally Sampleable Graphical Models</a><br/><span class="author">Weiming Feng, University of Hong Kong, China; Xiongxin Yang, University of California, Santa Barbara, U.S.; Yixiao Yu and Yiyao Zhang, Nanjing University, China</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166038" target="_blank">Algorithms with Polynomially-Improved Approximation Factors for the $2\rightarrow Q$ Norm, and Applications</a><br/><span class="author">Stefan Tiegel and Samuel Hopkins, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165891" target="_blank">Polylogarithmic-Weight Dicke States in Qac0 and Arbitrary Symmetric States in Qac0 with Fanout</a><br/><span class="author">Lucas Gretta, Meghal Gupta, and Malvika Joshi, University of California, Berkeley, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:00</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165973" target="_blank">Asteroidal Triples and Friends in (Likely Necessary) Matrix Multiplication Time</a><br/><span class="author">Jakob Nogler, Agnes Totschnig, and Virginia Vassilevska Williams, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165920" target="_blank">If $p&gt;2$, Then the Logarithmic Johnson-Lindenstrauss Lemma Does Not Hold in $\ell_p$</a><br/><span class="author">Assaf Naor and Kevin Ren, Princeton University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164064" target="_blank">Inapproximability of Unique-Machine Precedence Scheduling for Unit-Length Jobs</a><br/><span class="author">Venkatesan Guruswami and Xuandi Ren, University of California, Berkeley, U.S.; Shaoxuan Tang, Tsinghua University, P. R. China</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166104" target="_blank">Worst-Case Quantum Algorithm for Optimal Polynomial Intersection Beyond Decoded Quantum Interferometry</a><br/><span class="author">Takashi Yamakawa, NTT Social Informatics Laboratories, Japan; Shuji Horinaga, NTT Institute for Fundamental Mathematics, Japan</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:20</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164917" target="_blank">Improved Polynomial-Time Algorithms for Detecting and Recovering Planted $\Theta(\sqrt{n})$-Cliques</a><br/><span class="author">Dmitriy Kunisky and Songtao Mao, Johns Hopkins University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165711" target="_blank">The VC Dimension of Partial Concept Classes Via Radon's Theorem</a><br/><span class="author">Attila Jung, Eötvös Loránd University, Hungary; Grigory Ivanov, Pontificia Universidade Catolica Do Rio de Janeiro, Brazil; Márton Naszódi, Eötvös Loránd University, Hungary</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165800" target="_blank">Stringology in MPC: Suffix Array and Applications in O(1) Rounds</a><br/><span class="author">Panagiotis Charalampopoulos, King's College London, United Kingdom; Egor Gorbachev, ETH Zurich, Switzerland; Tomasz Kociumaka, Max-Planck Institute for Informatics, Germany; Solon P. Pissis, The Cyprus Institute, Cyprus</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166099" target="_blank">Quantum Property Testing for Bounded-Degree Directed Graphs</a><br/><span class="author">Pan Peng and Jingyu Wu, University of Science and Technology of China, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:40</td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166155" target="_blank">Enumerating Small Cycles</a><br/><span class="author">Or Zamir and Or Stern, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165773" target="_blank">Hallucination Rates in Language Generation</a><br/><span class="author">Debmalya Panigrahi, Fan Wei, and Ian Zhang, Duke University, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166204" target="_blank">Fast and Exact Stochastic Simulation of Large-Count Chemical Reaction Networks</a><br/><span class="author">Joshua G. Petrack, Maynooth University, Ireland; David Doty, University of California, Davis, U.S.</span></td>
+<td class="paper" colspan="15"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166338" target="_blank">Tomography of Quantum States with Bounded Extent</a><br/><span class="author">Arkopal Dutt and Srinivasan Arunachalam, IBM Research, U.S.</span></td>
+</tr>
+<tr><td class="conf-time"></td><td class="conf-day" colspan="60">Monday, January 25</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-meal" colspan="60">Continental Breakfast</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-event" colspan="60">Registration</td></tr>
+<tr>
+<td class="session-time">9:00 AM - 11:00 AM</td>
+<td class="session-title" colspan="12">CP16 SODA: Algorithmic Fairness<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="12">CP17 SODA: Graph Algorithms<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="12">CP18 SODA: Online Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="12">CP19 SODA: Quantum Computing<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+<td class="session-title" colspan="12">CP20 SODA: Streaming and Sublinear Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:00</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165946" target="_blank">The Sample Complexity of Multicalibration</a><br/><span class="author">Jiuyao Lu, University of Pennsylvania, U.S.; Natalie Collina, Massachusetts Institute of Technology, U.S.; Georgy Noarov, Institute for Advanced Studies, U.S.; Aaron Roth, University of Pennsylvania, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166354" target="_blank">Balancing Weights, Directed Sparsification, and Augmenting Paths</a><br/><span class="author">Jason M. Li, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165701" target="_blank">Online Scheduling with a Stochastic Signal</a><br/><span class="author">Romain Cosson, New York University, U.S.; Jingwei Li, Columbia University, U.S.; Alexander Lindermayr, Technische Universität Berlin, Germany; Jens Schlöter, University of Southern Denmark, Denmark</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166030" target="_blank">Quantum Cut Sparsifiers</a><br/><span class="author">Aaron Putterman, Harvard University, U.S.; Arpon Basu, Princeton University, U.S.; Joshua Brakensiek, University of California, Berkeley, U.S.; Pravesh Kothari, Princeton University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166051" target="_blank">Locally Approximating the Top Eigenvector of Bounded Entry Matrices</a><br/><span class="author">Nicolas Menand and Erik Waingarten, University of Pennsylvania, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:20</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165712" target="_blank">Linear Social Choice with Few Queries: A Moment-Based Approach</a><br/><span class="author">Luise Ge, Washington University in St. Louis, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166156" target="_blank">New Fault-Tolerant $(\alpha,\beta)$-Spanners</a><br/><span class="author">Elizaveta Popova, Merav Parter, and Elad Tzalik, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166093" target="_blank">Online Non-Clairvoyant Scheduling to Minimize $\ell_k$-Norms of Flow Time on Unrelated Machines</a><br/><span class="author">Sungjin Im, University of California, Santa Cruz, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166113" target="_blank">Quantum Polymorphisms and the Complexity of Quantum Constraint Satisfaction</a><br/><span class="author">Antoine Mottet, Technische Universität Hamburg, Germany; Lorenzo Ciardo, Technische Universität, Graz, Austria; Gideo Joubert, Hamburg University of Technology, Germany</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165703" target="_blank">Towards Tight Bounds for Streaming Attention</a><br/><span class="author">Justin Y. Chen, Ying Feng, and Piotr Indyk, Massachusetts Institute of Technology, U.S.; Michael Kapralov and Ekaterina Kochetkova, École Polytechnique Fédérale de Lausanne, Switzerland; Boris Prokhorov, EPFL, Switzerland</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:40</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164095" target="_blank">Computational and Statistical Hardness of Calibration Distance</a><br/><span class="author">Mingda Qiao, University of Massachusetts, Amherst, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165829" target="_blank">Low-Stretch Spanning Trees Via Smoothed Analysis of Dijkstra's Algorithm</a><br/><span class="author">Ioannis Dorkofikis, Bernhard Haeupler, Maximilian Probst Gutenberg, Antti Roeyskoe, Aurelio Sulser, and Gernot Zöcklein, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165795" target="_blank">Better Late Than Never: Online Flow Time Scheduling with Online Estimates</a><br/><span class="author">Anupam Gupta, New York University, U.S.; Haim Kaplan, Tel Aviv University, Israel; Alexander Lindermayr, Technische Universität Berlin, Germany; Jens Schlöter, University of Southern Denmark, Denmark; Sorrachai Yingchareonthawornchai, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166339" target="_blank">Parallel Quantum Advantage with Limited Adaptivity Requires Structure</a><br/><span class="author">Qipeng Liu, University of California, San Diego, U.S.; Saachi Mutreja, Columbia University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166274" target="_blank">Coresets for Capacitated Clustering Via Dual Concentration</a><br/><span class="author">Milind Prabhu, University of Michigan, U.S.; Chris Schwiegelshohn and Sudarshan Shyam, Aarhus University, Denmark; Erik Waingarten, University of Pennsylvania, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:00</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165883" target="_blank">Optimal Deterministic Multicalibration and Omniprediction</a><br/><span class="author">Georgy Noarov, Institute for Advanced Study, U.S.; Aaron Roth, University of Pennsylvania, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166202" target="_blank">An $n^{2+o(1)}$ Time Algorithm for Single-Source Negative Weight Shortest Paths</a><br/><span class="author">Junkai Song and Sanjeev Khanna, New York University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166073" target="_blank">Improved Online Load Balancing in the Two-Norm</a><br/><span class="author">Danish Kashaev, Centrum voor Wiskunde en Informatica, Netherlands; Sander Borst, Max Planck Institute for Informatics, Germany</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165796" target="_blank">Dequantizing Short-Path Quantum Algorithms</a><br/><span class="author">Suguru Tamaki, University of Hyogo, Japan; François Le Gall, Nagoya University, Japan</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166022" target="_blank">Optimal Extrapolation Bounds for Sparse Fourier Sums</a><br/><span class="author">Ruizhe Zhang, Purdue University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:20</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166271" target="_blank">Truthful Calibration Measures for Sequential Prediction</a><br/><span class="author">Anagha Gokul, Northeastern University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166097" target="_blank">Improved Strongly Polynomial Work-Span Tradeoffs for Directed Single Source Shortest Paths</a><br/><span class="author">Isaac M. Hair, University of California, Santa Barbara, U.S.; George Z. Li, Cardinal Health, U.S.; Jason M. Li and Junkai Zhang, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164964" target="_blank">Tight Bounds for Memory Allocation With and Without Request Fragmentation</a><br/><span class="author">Hanna Komlos, New York University, U.S.; Michael A. Bender, Stony Brook University, U.S.; Alex Conway, Cornell University, U.S.; Martín Farach-Colton, New York University, U.S.; William Kuszmaul, Carnegie Mellon University, U.S.; Nicole Wein, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164011" target="_blank">Improved Quantum Random Self-Reduction for Linear Problems</a><br/><span class="author">Vahid Asadi, University of Waterloo, Canada; Shuichi Hirahara, National Institute of Informatics, Japan; Nobutaka Shimizu, Institute of Science Tokyo, Japan</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166106" target="_blank">Almost Optimal Streaming and Cut-Query Algorithms for Undirected Max-Flow</a><br/><span class="author">Tatsuya Terao, Kyoto University, Japan; Yonggang Jiang, Max Planck Institute for Informatics, Germany</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:40</td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165731" target="_blank">Envy-Free Randomized Apportionment</a><br/><span class="author">Francesco La Commare, Yale University, U.S.; Jamie Tucker-Foltz, Harvard University, U.S.; Victor Verdugo, Pontificia Universidad Católica de Chile, Chile</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166305" target="_blank">Roundtrip All-Pairs Shortest Paths in Directed Graphs</a><br/><span class="author">Gur Lifshitz, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166290" target="_blank">A Constant Approximation for Generalized Malleable Scheduling with Submodular Speeds</a><br/><span class="author">Jason Luo, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165837" target="_blank">Tight Communication Bounds for Distributed Algorithms in the Quantum Routing Model</a><br/><span class="author">Fabien Dufoulon, Universite Bordeaux, CNRS, Bordeaux INP, France; Frédéric Magniez, Université Paris-Diderot, France; Gopal Pandurangan, University of Houston, U.S.</span></td>
+<td class="paper" colspan="12"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166280" target="_blank">On the Role of Normalization in Binary Iterative Hard Thresholding for 1-Bit Compressed Sensing</a><br/><span class="author">Prateeti Mukherjee and Arya Mazumdar, University of California, San Diego, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">11:00 AM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr>
+<td class="session-time">11:25 AM - 12:25 PM</td>
+<td class="session-title" colspan="60">CP22 SODA Best Paper and Best Student Paper Prize Session<br/><span class="room">Liberty AB - Ballroom Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">11:25</td>
+<td class="paper" colspan="60"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166014" target="_blank">Testing Bipartiteness in Logarithmic Rounds</a><br/><span class="author">Yumou Fei and Ronitt Rubinfeld, Massachusetts Institute of Technology, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">11:45</td>
+<td class="paper" colspan="60"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166048" target="_blank">The Greedy Binary Search Tree is Nontrivially Competitive</a><br/><span class="author">Yuhao Guo, Tsinghua University, P. R. China; Seth Pettie, University of Michigan, Ann Arbor, U.S.; Daniel Skora, University of Michigan, U.S.; Chengzhang Wan, Tsinghua University, P. R. China</span></td>
+</tr>
+<tr>
+<td class="conf-time">12:05</td>
+<td class="paper" colspan="60"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166039" target="_blank">Improved Approximation of Min-Distances in Near-Linear Time</a><br/><span class="author">Yael Kirkpatrick, Massachusetts Institute of Technology, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">12:25 PM</td><td class="conf-meal" colspan="60">Lunch</td></tr>
+<tr>
+<td class="session-time">1:55 PM - 3:55 PM</td>
+<td class="session-title" colspan="10">CP23 SODA: Approximation Algorithms<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP24 SODA: Computational Geometry<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP25 SODA: Data Structures<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP26 SODA: Graph Algorithms<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP27 SODA: Parameterized Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP28 SOSA: Complexity Theory<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">1:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166259" target="_blank">Stochastic Function Certification with Correlations</a><br/><span class="author">Rohan Ghuge, University of Texas at Austin, U.S.; Jai Moondra, Carnegie Mellon University, U.S.; Mohit Singh, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165794" target="_blank">Optimal Planar K Nearest Neighbors Queries for Additively Weighted Euclidean Distances and Convex Metrics</a><br/><span class="author">Chih-Hung Liu, National Taiwan University, Taiwan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166057" target="_blank">Optimal Worst-Case Open Addressing: Braided Cuckoo Hashing</a><br/><span class="author">Andrew Krapivin and William Kuszmaul, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166291" target="_blank">Distributed Symmetry Breaking on Hyperbolic Random Graphs</a><br/><span class="author">Yannic Maus, Technische Universität, Graz, Austria; Janosch Ruff, Hasso Plattner Institute, Germnay; Sonia Simons, Technische Universität, Graz, Austria; George Skretas, Hasso Plattner Institute, Germnay</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165894" target="_blank">Faster Parameterized Vertex Multicut</a><br/><span class="author">Huairui Chu and Daniel Lokshtanov, University of California, Santa Barbara, U.S.; Yuxi Liu and Kangyi Tian, University of Electronic Science and Technology of China, China; Junqiang Peng, University of Bergen, Norway; Mingyu Xiao, University of Electronic Science and Technology of China, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164068" target="_blank">A Decomposition Theorem and a Simple Algorithm for Contraction Fixed Points</a><br/><span class="author">Yuhao Li, Xi Chen, and Mihalis Yannakakis, Columbia University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166098" target="_blank">An Iterative Rounding 2-Approximation for Feedback Vertex Set Via Ai-Assisted Proof of An Extreme Point Property</a><br/><span class="author">Karthekeyan Chandrasekaran, Chandra Chekuri, and Shubhang Kulkarni, University of Illinois Urbana-Champaign, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164057" target="_blank">Updating Zigzag Representatives Efficiently</a><br/><span class="author">Tamal Dey, Purdue University, U.S.; Tao Hou, University of Oregon, U.S.; Dmitriy Morozov, Lawrence Berkeley National Laboratory, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166052" target="_blank">Dynamic and Optimal Function Inversion in the Small-Time Regime</a><br/><span class="author">John Kuszmaul, Massachusetts Institute of Technology, U.S.; William Kuszmaul, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166252" target="_blank">Temporal Cliques Admit Linear Spanners</a><br/><span class="author">Julia Baligacs, University of Oxford, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165870" target="_blank">Local Important Separators with Applications to Unbreakable Decomposition and Multicut</a><br/><span class="author">Aditya Anand, Max Planck Institute for Informatics, Germany; Euiwoong Lee, Yaowei Long, and Thatchaphol Saranurak, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165797" target="_blank">A Simple $\#\mathrm{sat}$ Algorithm for Threshold Circuits Via Recursive Rectangle Partitioning</a><br/><span class="author">Suguru Tamaki, University of Hyogo, Japan</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164120" target="_blank">The Bidirected Cut Relaxation for Steiner Tree: Better Integrality Gap Bounds and the Limits of Moat Growing</a><br/><span class="author">Paul Paschmanns and Vera Traub, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166130" target="_blank">Devil's Games and Qr: Continuous Games Complete for the First-Order Theory of the Reals.</a><br/><span class="author">Lucas Meijer, University of Utrecht, Netherlands; Arnaud de Mesmay, Université Gustave Eiffel, France; Till Miltzow, University of Utrecht, Netherlands; Marcus Schaefer, DePaul University, U.S.; Jack Stade, University of Copenhagen, Denmark</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165707" target="_blank">Improved Time-Space Tradeoffs for Exact and Approximate Text Indexing</a><br/><span class="author">Panagiotis Charalampopoulos, King's College London, United Kingdom; Taha El Ghazi, CNRS &amp; DIENS, ENS Paris - PSL Research University, France; Jonas Ellert, ENS Paris Saclay, France; Tatiana Starikovskaya, École Normale Supérieure Paris, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166160" target="_blank">Improved Exploration of Temporal Graphs</a><br/><span class="author">Paulina Smolarova, Université de Montpellier, France; Paul Bastide, Inria Rennes, France; Carla Groenland, Delft Institute of Applied Mathematics, Netherlands; Lukas Michel, University of Oxford, United Kingdom; Clément Rambaud, Technische Universität Darmstadt, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166127" target="_blank">Spanning Paths and Cycles: Structural Limitations of the Irrelevant Vertex Technique</a><br/><span class="author">Dimitrios Thilikos, CNRS, LIRMM, France; Sebastian Wiederrecht, KAIST, Korea</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164010" target="_blank">A Simple Algebraic Proof of the Pcp Theorem</a><br/><span class="author">Prashanth Amireddy, Harvard University, U.S.; Amik Raj Behera and Srikanth Srinivasan, University of Copenhagen, Denmark; Madhu Sudan, Harvard University, U.S.; Sophus Valentin Willumsgaard, University of Copenhagen, Denmark</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165914" target="_blank">The Grothendieck Constant Is Strictly Larger Than Davie-Reeds' Bound</a><br/><span class="author">Giulio Malavolta, Bocconi University, Italy; Chris Jones, University of California, Davis, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164136" target="_blank">Well-Quasi-Orders on Embedded Planar Graphs</a><br/><span class="author">Corentin Lunel, Charles University, Czech Republic; Clément Maria, Inria Sophia Antipolis, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164152" target="_blank">Efficiency of the Pairing Heap</a><br/><span class="author">Xiaoyang Xu, University of California, Santa Barbara, U.S.; Robert Tarjan, Princeton University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166064" target="_blank">Consensus in Label Propagation on Binomial Random Graphs</a><br/><span class="author">Marcos Kiwi, University of Chile, Chile; Lyuben Lyuben, Technische Universität Wien, Austria; Dieter Mitsche, Pontificia Universidad Católica de Chile, Chile; Pawel Pralat, Toronto Metropolitan University, Canada</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166257" target="_blank">Fast Fpt Algorithms and Lower Bounds for Multi-Criteria Matroid Basis</a><br/><span class="author">Danny Mittal, University of Maryland, U.S.; Yury Makarychev, Toyota Technological Institute at Chicago, U.S.; MohammadTaghi Hajiaghayi, University of Maryland, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165808" target="_blank">Hyperdeterminants Are Hard in Four Dimensions</a><br/><span class="author">Anand Kumar Narayanan</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166220" target="_blank">Approximation Algorithms for Norm-Budgeted Packing Problems</a><br/><span class="author">Chaitanya Swamy and David Aleman Espinosa, University of Waterloo, Canada; Sharat Ibrahimpur, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166024" target="_blank">Improved Euclidean Shallow Light Trees</a><br/><span class="author">Hung Le, University of Massachusetts, Amherst, U.S.; Shay Solomon, Tel Aviv University, Israel; Cuong Than, University of Massachusetts, Amherst, U.S.; Csaba D. Tóth, California State University, Northridge, U.S.; Tianyi Zhang, Nanjing University, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166318" target="_blank">Locality in Open Addressing Hash Tables</a><br/><span class="author">Or Zamir, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166277" target="_blank">Near-Optimal Bounds on MIS in Radio Networks</a><br/><span class="author">Mohsen Ghaffari, Massachusetts Institute of Technology, U.S.; Jeff Giliberti, University of Maryland, U.S.; Christoph Grunau, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164018" target="_blank">Branch-Width of Represented Matroids in Matrix Multiplication Time</a><br/><span class="author">Tuukka Korhonen, University of Copenhagen, Denmark; Mujin Choi and Sang-Il Oum, Institute for Basic Science / KAIST, Korea</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166120" target="_blank">Solving Restricted Versions of #SAT Faster Than $2^m$</a><br/><span class="author">Sanjay Jain, National University of Singapore, Singapore; Junqiang Peng, University of Bergen, Norway; Frank Stephan, National University of Singapore, Singapore; Mingyu Xiao, University of Electronic Science and Technology of China, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165835" target="_blank">Efficient Algorithms for Subdeterminant Maximization under Partition Matroids</a><br/><span class="author">Nikhil Bansal, University of Michigan, U.S.; Yuze Xu, University of Michigan, Ann Arbor, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166096" target="_blank">Shaving Two Logs for Discrete and Continuous Frechet Distance</a><br/><span class="author">Isaac M. Hair, University of California, Santa Barbara, U.S.; Timothy M. Chan, University of Illinois Urbana-Champaign, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166091" target="_blank">Stable Open Addressing and the Curse of Reappearance Dependencies</a><br/><span class="author">Jingxun Liang, Carnegie Mellon University, U.S.; Michael A. Bender, Stony Brook University, U.S.; Bradley Kuszmaul, Dynamic Data Networks, U.S.; William Kuszmaul, Carnegie Mellon University, U.S.; Sike Lang, Tsinghua University, P. R. China; Renfei Zhou, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165919" target="_blank">Temporal Exploration and Rendezvous Via Weisfeiler–Leman Colorings</a><br/><span class="author">Frank Kammer, Technical University of Applied Sciences Mittelhessen, Germany; Sandra Kiefer, University of Oxford, United Kingdom; Johannes Meintrup, Technical University of Applied Sciences Mittelhessen, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166053" target="_blank">Solving Sat Via Treewidth Backdoors in Linear Time: Beyond Sparsity</a><br/><span class="author">Robert Ganian, Technische Universitaet Wien, Austria; Jan Dreier and Marlene Gründel, Technische Universität Wien, Austria; Roohani Sharma, Institute for Basic Science, Korea; Simon Wietheger, Technische Universität Wien, Austria</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164037" target="_blank">The Communication Complexity of the Coin Problem</a><br/><span class="author">Adithya Diddapur, Cambridge University, United Kingdom; Pachara Sawettamalya, Princeton University, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">3:55 PM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr>
+<td class="session-time">4:20 PM - 6:20 PM</td>
+<td class="session-title" colspan="10">CP29 SODA: Algorithmic Fairness<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP30 SODA: Approximation Algorithms<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP31 SODA: Parameterized Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP32 SODA: Privacy and Learning<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP33 SODA: Streaming and Sublinear Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP34 SOSA: Graph Approximation<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165945" target="_blank">Thinned Quantile Shares Are Universally Feasible</a><br/><span class="author">Vishesh Jain, Clayton Mizgerd, and Shyam Ravichandran, University of Illinois at Chicago, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164128" target="_blank">Nondeterministic $\sqrt{n}$-Approximation for Independent Set Reconfiguration</a><br/><span class="author">Naoto Ohsaka, CyberAgent, Inc., Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166061" target="_blank">The Complexity of Counting Subtournaments</a><br/><span class="author">Simon Döring, Max Planck Institute for Informatics, Germany; Sarah Houdaigoui, Lucas Picasarri-Arrieta, and Philip Wellnitz, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165884" target="_blank">Optimal Gap-Dependent Regret for Private Stochastic Decision-Theoretic Online Learning</a><br/><span class="author">Tommaso Cesari, University of Ottawa, Canada; Roberto Colomboni, University of Bristol, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164170" target="_blank">Hashing for Sampling-Based Estimation - The Missing Lower Tail Bound</a><br/><span class="author">Anders Aamand, Rice University, U.S.; Ioana Bercea, KTH Royal Institute of Technology, Sweden; Jakob Houen, Alipes ApS, Denmark; Jonas Klausen, Max Planck Institute for Informatics, Germany; Mikkel Thorup, University of Copenhagen, Denmark</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166272" target="_blank">A 5-Approximation Analysis for the Cover Small Cuts Problem</a><br/><span class="author">Miles Simmons, University of Waterloo, Canada; Ishan Bansal, Cornell University, U.S.; Joseph Cheriyan, University of Waterloo, Canada</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164148" target="_blank">EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence</a><br/><span class="author">Wentao He, Shanghai Jiaotong University, China; Biaoshuai Tao, Shanghai Jiao Tong University, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166137" target="_blank">Optimal Algorithms and Hardness for Max-Cut in Bounded Degree Graphs</a><br/><span class="author">Rares-Darius Buhai, École Polytechnique Fédérale de Lausanne, Switzerland; Suprovat Ghoshal, Indiana University, U.S.; Neng Huang, Technische Universität Dresden, Germany; Pravesh Kothari, Princeton University, U.S.; Euiwoong Lee, University of Michigan, U.S.; Konstantin Makarychev, Northwestern University, U.S.; Yury Makarychev, Toyota Technological Institute at Chicago, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166013" target="_blank">Important Cuts with Logical Constraints: A Meta-Theorem for Eulerian Digraphs</a><br/><span class="author">Ramanujan M. Sridharan, University of Warwick, United Kingdom; Vaclav Blazej, Unaffiliated; Satyabrata Jana, IISER Berhampur, India; Peter Strulo and Jedrzej Olkowski, University of Warwick, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166213" target="_blank">Replicable Composition</a><br/><span class="author">Kiarash Banihashem, University of Maryland, U.S.; MohammadHossein Bateni and Hossein Esfandiari, Google Research, U.S.; Samira Goudarzi and MohammadTaghi Hajiaghayi, University of Maryland, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164602" target="_blank">Almost Optimal Relative Error Streaming Quantiles with Full Mergeability</a><br/><span class="author">Tomáš Domes and Pavel Veselý, Charles University, Czech Republic</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164125" target="_blank">A Linear-Time Approximation Scheme for the Densest Subgraph Problem</a><br/><span class="author">Elena Grigorescu, University of Waterloo, Canada; Mehrshad Taziki, ETH Zurich, Switzerland</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164079" target="_blank">Best-of-Both-Worlds Fairness for Mixed Goods and Chores</a><br/><span class="author">Haris Aziz, University of New South Wales, Australia; Xiaolin Bu, Shanghai Jiaotong University, China; Xinhang Lu, Kyushu University, Japan; Simon Mackenzie and Mashbat Suzuki, University of New South Wales, Australia; Biaoshuai Tao, Shanghai Jiao Tong University, China; Toby Walsh, University of New South Wales, Australia</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166108" target="_blank">Low-Sensitivity Algorithms for the Maximum Cut Problem</a><br/><span class="author">Weiqiang He and Pan Peng, University of Science and Technology of China, China; Yuichi Yoshida, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163896" target="_blank">An Almost Quadratic Bound for the Minimal Excluded Minors for a Surface</a><br/><span class="author">Sarah Houdaigoui and Ken-ichi Kawarabayashi, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166056" target="_blank">Approximate Replicability in Learning</a><br/><span class="author">Max Hopkins, Russell Impagliazzo, and Christopher Ye, University of California, San Diego, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165734" target="_blank">Quality Control Algorithms for Pattern Counting</a><br/><span class="author">Cassandra Marcussen, Harvard University, U.S.; Ronitt Rubinfeld, Massachusetts Institute of Technology, U.S.; Madhu Sudan, Harvard University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164932" target="_blank">A Simplified Analysis of the Good-Bad 3/2-Approximation Algorithm for Some Minimum-Cost Graph Problems</a><br/><span class="author">Shayan Ranjbarzadeh, David P. Williamson, and Hannane Yaghoubizade, Cornell University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164147" target="_blank">Comparison-Based Fair Division of Indivisible Chores</a><br/><span class="author">Zehan Lin, University of Macau, China; Shengxin Liu, Harbin Institute of Technology (Shenzhen), China; Biaoshuai Tao, Shanghai Jiao Tong University, China; Shengwei Zhou, Shanghai University of Finance and Economics, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166067" target="_blank">Universal Abelian Embedding and Affine Relaxation for CSP</a><br/><span class="author">Siu On Chan and Hiu Tsun Ng, Unaffiliated</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166138" target="_blank">Potatoes and Onions</a><br/><span class="author">Marcin Brianski, Jagiellonian University, Poland; Meike Hatzel, Technische Universität Darmstadt, Germany; Karolina Okrasa, Warsaw Institute of Technology, Poland; Michal Pilipczuk, Technische Universität Darmstadt, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166226" target="_blank">Efficient and Optimal Learning of Discrete Distributions with Person-Level Privacy</a><br/><span class="author">Mahbod Majid, Massachusetts Institute of Technology, U.S.; Gautam Kamath, University of Waterloo, Canada; Ankur Moitra, Massachusetts Institute of Technology, U.S.; Argyris Mouzakis, University of Texas at Austin, U.S.; Jonathan Ullman, Northeastern University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163898" target="_blank">Near-Optimal Simplex Counting in Hypergraph Streams</a><br/><span class="author">Amit Chakrabarti, Dartmouth College, U.S.; Sebastian Lüderssen and Stefan Neumann, Technische Universität Wien, Austria</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166199" target="_blank">Approximation Algorithms for Maximum-Weight Degree-Bounded Forests</a><br/><span class="author">Théophile F. Thiery, Nicola Widmer, and Vera Traub, ETH Zurich, Switzerland</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164149" target="_blank">Condorcet Dimension and Pareto Optimality for Matchings and Beyond</a><br/><span class="author">Jannik Matuschke, Katholieke Universiteit Leuven, Belgium; Telikepalli Kavitha, Tata Institute of Fundamental Research, India; Ulrike Schmidt-Kraepelin, Technische Universiteit Eindhoven, The Netherlands</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166195" target="_blank">Improved SDP-Based Algorithm for Coloring 3-Colorable Graphs</a><br/><span class="author">Nikhil Bansal, University of Michigan, U.S.; Neng Huang, Technische Universität Dresden, Germany; Euiwoong Lee, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166335" target="_blank">Neighborhood Complexity and Radius-1 Merge-Width in Monadically Dependent Graph Classes</a><br/><span class="author">Jan Dreier, HPI Potsdam, Germany; Nikolas Mählmann, University of Warsaw, Poland; Rose McCarty, Georgia Institute of Technology, U.S.; Michal Pilipczuk, Technische Universität Darmstadt, Germany; Szymon Torunczyk, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165976" target="_blank">Model-agnostic Distribution Recovery in High Dimension Via Fourier Measurements</a><br/><span class="author">Xi Chen, Columbia University, U.S.; Anindya De, University of Pennsylvania, U.S.; Yizhi Huang, Columbia University, U.S.; Shivam Nadimpalli, Massachusetts Institute of Technology, U.S.; Rocco A. Servedio and Tianqi Yang, Columbia University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166118" target="_blank">Instance-Optimal Estimation of L2-Norm</a><br/><span class="author">Tomer Adar, Tel Aviv University, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166095" target="_blank">Bicriteria Approximation Algorithms for Demand Matching</a><br/><span class="author">Michel Goemans and Yuchong Pan, Massachusetts Institute of Technology, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">6:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166088" target="_blank">No, Cake Cutting Really Is a Piece of Cake</a><br/><span class="author">Stephen Arndt, Carnegie Mellon University, U.S.; Sungjin Im, University of California, Santa Cruz, U.S.; Benjamin Moseley, Carnegie Mellon University, U.S.; Kirk Pruhs, University of Pittsburgh, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166255" target="_blank">On the Approximability of Max-Cut on 3-Colorable Graphs and Graphs with Large Independent Sets</a><br/><span class="author">Suprovat Ghoshal, Indiana University, U.S.; Neng Huang, Technische Universität Dresden, Germany; Euiwoong Lee, University of Michigan, U.S.; Konstantin Makarychev, Northwestern University, U.S.; Yury Makarychev, Toyota Technological Institute at Chicago, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166266" target="_blank">Well-Quasi-Ordering Eulerian Digraphs: Embeddings in Surfaces</a><br/><span class="author">Stephan Kreutzer and Dario Cavallaro, Technische Universität Berlin, Germany; Ken-ichi Kawarabayashi, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166321" target="_blank">Sublinear Time Eigenvector Approximation Via Column Sampling</a><br/><span class="author">Rajarshi Bhattacharjee, University of Michigan, U.S.; Cameron Musco, University of Massachusetts, Amherst, U.S.; Dominic Rutkowski, Databricks, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166304" target="_blank">Simpler Algorithms for Capacitated $k$-Median with $(1 + \epsilon)$-Violations Using New Inequalities</a><br/><span class="author">Han Dai and Shi Li, Nanjing University, China</span></td>
+</tr>
+<tr><td class="conf-time">6:30 PM</td><td class="conf-event" colspan="60">SODA Business Meeting &amp; Awards Presentation, followed by SOSA Business Meeting **Complimentary beer and wine will be served**</td></tr>
+<tr><td class="conf-time"></td><td class="conf-day" colspan="60">Tuesday, January 26</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-meal" colspan="60">Continental Breakfast</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-event" colspan="60">Registration</td></tr>
+<tr>
+<td class="session-time">9:00 AM - 11:00 AM</td>
+<td class="session-title" colspan="10">CP35 SODA: Discrete Optimization<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP36 SODA: Fine-Grained Complexity<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP37 SODA: Graph Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP38 SODA: Quantum Computing<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP39 SODA: Randomized and Probabilistic Methods<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP40 SOSA: Data Structures<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166033" target="_blank">Entrywise Low-Rank Approximation and Matrix $p \rightarrow Q$ Norms Via Global Correlation Rounding</a><br/><span class="author">Prashanti Anderson, Massachusetts Institute of Technology, U.S.; Ainesh Bakshi, New York University, U.S.; Samuel Hopkins, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166284" target="_blank">The Limits of Black-Box Reductions for All-Pairs Triangle Detection</a><br/><span class="author">Nathan Sheffield, Virginia Williams, and Zoe Xi, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163802" target="_blank">Solving Hypergraph Laplacian Systems in Almost-Linear Time</a><br/><span class="author">Yuichi Yoshida, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164117" target="_blank">No Distributed Quantum Advantage for 3-Coloring Rooted Trees and 2-Coloring Even Cycles</a><br/><span class="author">Isabella Ziccardi, Université Paris Cité, CNRS, IRIF, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166027" target="_blank">Tight Bounds for Sparsifying Random Csps</a><br/><span class="author">Joshua Brakensiek and Venkatesan Guruswami, University of California, Berkeley, U.S.; Aaron Putterman, Harvard University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166232" target="_blank">Connectivity Oracles Under Vertex Failures Via a Simple and Fast Low-Degree Steiner Forest Decomposition</a><br/><span class="author">Sayan Bhattacharya and Ermiya Farokhnejad, University of Warwick, United Kingdom; Thatchaphol Saranurak, University of Michigan, U.S.; Haoze Wang, Peking University, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166282" target="_blank">Online Komlos Converges to Mean Curvature Flow</a><br/><span class="author">Nestor Guillen, Courant Institute of Mathematical Sciences, New York University, U.S.; Vladimir A. Kobzar, Ohio State University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166055" target="_blank">Furthest Pair Requires Quadratic Time in Superconstant Dimension under Seth</a><br/><span class="author">Barna Saha, Yinzhan Xu, and Christopher Ye, University of California, San Diego, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166146" target="_blank">Online Graph Coloring for $k$-Colorable Graphs</a><br/><span class="author">Ken-ichi Kawarabayashi, National Institute of Informatics, Japan; Hirotaka Yoneda and Masataka Yoneda, University of Tokyo, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166122" target="_blank">Removing Online Exponential Net Search from Solovay-Kitaev</a><br/><span class="author">Henrique Ennes, Université Côte d'Azur and INRIA, France; Clément Maria, Inria Sophia Antipolis, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166303" target="_blank">Fast Counting and Sampling for Ferromagnetic Two-Spin Systems</a><br/><span class="author">Weiming Feng, University of Hong Kong, China; Heng Guo, University of Edinburgh, United Kingdom; Yichun Yang, Beijing Institute of Technology, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164114" target="_blank">Function Inversion Reporting</a><br/><span class="author">Alexander Golovnev, Cornell University, U.S.; Itai Dinur, Ben Gurion University, Israel; Chao Yan and Yiding Zhu, Georgetown University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163846" target="_blank">On Deterministically Computing Total Variation Distance Via Zonotope Compression</a><br/><span class="author">Yucheng Fu, University of Hong Kong, Hong Kong</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166162" target="_blank">Range Queries for Permutation Pattern Matching: Separations, Equivalences, and Applications</a><br/><span class="author">Omri Ben-Eliezer and Tomer Even, Technion - Israel Institute of Technology, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166288" target="_blank">Thin Perfect Matchings Up to Polylogarithmic Factors</a><br/><span class="author">Alireza Haqi, Stanford University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166090" target="_blank">Quantum Communication Lower Bounds for Search Problems Via Matrix Discrepancy</a><br/><span class="author">Tianyi Zhang, Nanjing University, China; Minbo Gao, University of Chinese Academy of Sciences, China; Chenghua Liu, Chinese Academy of Sciences, China; Guangxu Yang, University of Southern California, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165906" target="_blank">Computational Thresholds for Balanced and Fixed-Slice Independent Sets in Bipartite Graphs</a><br/><span class="author">Ijay Narang, Will Perkins, Yuzhou Wang, and Timothy Wee, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164966" target="_blank">Lower Bounds for Linear Hashing Via Arithmetic Kakeya</a><br/><span class="author">Hanna Komlos, New York University, U.S.; Ainesh Bakshi, New York University, U.S.; Alex Conway, Cornell University, U.S.; William Kuszmaul, Carnegie Mellon University, U.S.; Alek Westover, Redwood Research, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166212" target="_blank">Near-Optimal Constructive Bounds for $\ell_2$ Prefix Discrepancy and Steinitz Problems Via Affine Spectral Independence</a><br/><span class="author">Kunal Dutta, University of Warsaw, Poland; Agastya Vibhuti Jha and Haotian Jiang, University of Chicago, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166193" target="_blank">Fine-Grained Complexity of Ambiguity Problems on Automata and Directed Graphs</a><br/><span class="author">Fabian Frei, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166147" target="_blank">The Balanced Four-Color Theorem</a><br/><span class="author">Ken-ichi Kawarabayashi, National Institute of Informatics, Japan; Hirotaka Yoneda and Masataka Yoneda, University of Tokyo, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165826" target="_blank">The Power of Unentanglement Without Destructive Interference</a><br/><span class="author">Yupan Liu, École Polytechnique Fédérale de Lausanne, Switzerland; Pei Wu, Pennsylvania State University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166083" target="_blank">Uniqueness and Mixing in the Low-Temperature Random-Cluster Model on Trees and Random Graphs</a><br/><span class="author">Heehyun Park and Antonio Blanca, Pennsylvania State University, U.S.; Reza Gheissari, Northwestern University, U.S.; Xusheng Zhang, Durham University, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165693" target="_blank">Space-Efficient Text Indexing for Advanced Counting Queries</a><br/><span class="author">Solon P. Pissis, The Cyprus Institute, Cyprus; Sharma Thankachan, North Carolina State University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166355" target="_blank">Optimal Vector Balancing for Zonotopes</a><br/><span class="author">Victor Reis, University of Washington, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166109" target="_blank">Faster Deterministic Approximation for Counting Knapsack</a><br/><span class="author">Ce Jin, University of California, Berkeley, U.S.; Jaewoo Park and Barna Saha, University of California, San Diego, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165985" target="_blank">Enumerating All Directed Spanning Trees in Optimal Time</a><br/><span class="author">Paweł Gawrychowski and Marcin Knapik, University of Wroclaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166031" target="_blank">Convergence of the Cumulant Expansion and Polynomial-Time Algorithm for Weakly Interacting Fermions</a><br/><span class="author">Hongrui Chen, Stanford University, U.S.; Cambyse Rouzé, Institut Polytechnique de Paris, France; Jielun Chen, California Institute of Technology, U.S.; Jiaqing Jiang, University of California, Berkeley, U.S.; Samuel Scalet, University of California, Davis, U.S.; Yongtao Zhan and Garnet Kin-Lic Chan, California Institute of Technology, U.S.; Lexing Ying, Stanford University, U.S.; Yu Tong</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165778" target="_blank">The Satisfiability Threshold of Random Linear Equations over Finite Commutative Rings</a><br/><span class="author">Theodore Morrison and Pu Gao, University of Waterloo, Canada</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165986" target="_blank">Stochastic Online Sorting on Larger Arrays</a><br/><span class="author">Paweł Gawrychowski and Antoni Buraczewski, University of Wroclaw, Poland</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166265" target="_blank">Greedy Vector Balancing</a><br/><span class="author">Ekin Ergen, Technische Universität Berlin, Germany; Wojciech Czerwinski, University of Warsaw, Poland; Daniel Dadush, Centrum Wiskunde &amp; Informatica (CWI) and Utrecht University, Netherlands; Arka Ghosh, Université de Bordeaux, France; Slawomir Lasota and Lukasz Orlikowski, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166135" target="_blank">Fine-Grained Complexity of K-Coverage Problems: It's Clique And/or Hyperclique Time!</a><br/><span class="author">Mirza Redzic, Karlsruhe Institute of Technology, Germany; Nick Fischer, Max Planck Institute for Informatics, Germany; Marvin Künnemann-Goos, Karlsruhe Institute of Technology, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166040" target="_blank">Computing the K-Vertex-Connected Components of a Directed Graph</a><br/><span class="author">Giuseppe Italiano, Luiss University, Italy; Loukas Georgiadis and Evangelos Kosinas, University of Ioannina, Greece</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166100" target="_blank">Near-Optimal Learning of Local Lindbladians</a><br/><span class="author">Zhan Yu, Itai Arad, Zhili Chen, Naixu Guo, and Patrick Rebentrost, National University of Singapore, Singapore</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166298" target="_blank">Kikuchi Graphs of Random Hypergraphs Are Approximately Johnson</a><br/><span class="author">Pravesh Kothari, Princeton University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165706" target="_blank">The Sync Heap: Delete First, Ask Questions Later</a><br/><span class="author">Benjamin A. Berendsohn, Max Planck Institute for Informatics, Germany; Egor Gorbachev, ETH Zurich, Switzerland; László Kozma, Dresden University of Technology, Germany</span></td>
+</tr>
+<tr><td class="conf-time">11:00 AM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr><td class="conf-time">11:25 AM</td><td class="keynote" colspan="60">IP2 Algorithms, AI and Alignment<br/><i>Barna Saha (University of California, San Diego, U.S.)</i></td></tr>
+<tr><td class="conf-time">12:25 PM</td><td class="conf-meal" colspan="60">Lunch</td></tr>
+<tr>
+<td class="session-time">1:55 PM - 3:55 PM</td>
+<td class="session-title" colspan="10">CP41 SODA: Coding Theory<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP42 SODA: Computational Geometry<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP43 SODA: Dynamic Algorithms<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP44 SODA: Online Algorithms<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP45 SODA: Randomized Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP46 SOSA: Randomized Algorithms<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">1:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166207" target="_blank">Exponentially Fewer-Server Pir from Sparser $S$-Decoding Polynomials</a><br/><span class="author">Seyoon Ragavan and Aparna Gupte, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166229" target="_blank">Counterexamples to Wegner's Conjecture for Rectangles</a><br/><span class="author">Rajiv Raman, Indraprastha Institute of Information Technology Delhi, India; Saurabh Ray, New York University Abu Dhabi, United Arab Emirates; Deepak Ajwani, University College Dublin, Ireland; Rishikesh Gajjala, New York University Abu Dhabi, United Arab Emirates</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165735" target="_blank">Dynamic Distances Without Matrix Inverse</a><br/><span class="author">Jan van den Brand, Georgia Institute of Technology, U.S.; Adam Karczmarz, University of Warsaw, Poland; Aryan Patel, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166126" target="_blank">Single Electrical Routing Is An Optimal Oblivious Routing</a><br/><span class="author">Gramoz Goranci, University of Vienna, Austria; Monika Henzinger, Institute of Science and Technology Austria, Austria; Harald Räcke, Technische Universität München, Germany; A. R. Sricharan, University of Macau, Macau</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166103" target="_blank">Weak Poincaré Inequalities Via Approximate Stochastic Localization: Application to Sampling the Sherrington-Kirkpatrick Model</a><br/><span class="author">Holden Lee, Johns Hopkins University, U.S.; Juspreet Singh Sandhu, Colorado State University, U.S.; Jonathan Shi, Unaffiliated</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166044" target="_blank">A Simple Analysis of Quadratic Probing and Other Open Addressing Schemes</a><br/><span class="author">Yuhao Guo, Tsinghua University, P. R. China; Seth Pettie, University of Michigan, Ann Arbor, U.S.; Chengzhang Wan, Tsinghua University, P. R. China</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166028" target="_blank">Bounds and Limitations on Codes Achieving List Recovery Capacity</a><br/><span class="author">Joshua Brakensiek, University of California, Berkeley, U.S.; Yeyuan Chen, University of Michigan, Ann Arbor, U.S.; Aaron Putterman, Harvard University, U.S.; Zihan Zhang, University of California, Berkeley, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166165" target="_blank">Geometric Hashing in Mpc with Applications to Clustering and Stochastic Embeddings</a><br/><span class="author">Sujoy Bhore, Indian Institute of Technology Bombay, India; Arnold Filtser, Bar-Ilan University, Israel; Eunjin Oh and Hyeonjun Shin, POSTECH, Korea; Himanshi Singh, IIT Bombay, India</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166233" target="_blank">The Cost of Changing Edges for Diameter Computation and More</a><br/><span class="author">Jakob Nogler, Massachusetts Institute of Technology, U.S.; Sam Hiken, University of Michigan, U.S.; Yael Kirkpatrick and Virginia Vassilevska Williams, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164144" target="_blank">Transposition Is Nearly Optimal for IID List Update</a><br/><span class="author">Christian Coester, University of Oxford, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166225" target="_blank">Edge-Tilting Field Dynamics: Rapid Mixing at the Uniqueness Threshold and Optimal Mixing for Swendsen-Wang Dynamics</a><br/><span class="author">Xiaoyu Chen, Massachusetts Institute of Technology, U.S.; Zhe Ju, Tianshun Miao, and Yitong Yin, Nanjing University, China; Xinyuan Zhang, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164000" target="_blank">A Unified Complexity Bound for Logconcave Sampling</a><br/><span class="author">Yunbum Kook, The University of Michigan, Ann Arbor, U.S.; Santosh Vempala, Georgia Institute of Technology, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165714" target="_blank">Time and Space-Efficient List Decoding Up to Capacity</a><br/><span class="author">Dorsa Fathollahi, Stanford University, U.S.; Noga Ron-Zewi, University of Haifa, Israel; Mary Wootters, Stanford University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163847" target="_blank">Approximation Algorithms for Geometric Maximum Coverage</a><br/><span class="author">Sujoy Bhore, Indian Institute of Technology Bombay, India</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166356" target="_blank">Sparser Approximate Distance Preservers Via Shortest-Path Covers</a><br/><span class="author">Shimon Kogan and Merav Parter, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165413" target="_blank">Learning-Augmented Online Covering with Multiple Experts</a><br/><span class="author">Naveen Garg and Amit Kumar, Indian Institute of Technology, Delhi, India; Rameesh Paul, Indian Institute of Science, Bangalore, India ; Serene Rasheed, Indian Institute of Technology, Delhi, India</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166076" target="_blank">Optimal Sparsifiers for Abelian Cayley Graphs</a><br/><span class="author">Arpon Basu, Princeton University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164113" target="_blank">An Improved Randomized Algorithm for Finding Sinks of Acyclic Unique Sink Orientations of the Binary Hypercube</a><br/><span class="author">Uri Zwick, Tel Aviv University, Israel; Thomas Hansen, Unaffiliated</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165759" target="_blank">Two-Way Quantum Codes with Optimal Erasure Resilience</a><br/><span class="author">Klim Efremenko, Ben Gurion University, Israel; Gillat Kol, Institute for Advanced Study, U.S.; Sergey Komech, Ben Gurion University, Israel; Raghuvansh R. Saxena, Tata Institute of Fundamental Research, India; Zhijun Zhang, INSAIT, Sofia University “St. Kliment Ohridski", Bulgaria</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166215" target="_blank">Fptas for Polygonal Multi-Robot Motion Planning</a><br/><span class="author">Sayan Bandyapadhyay, Portland State University, U.S.; William Lochet, CNRS, France; Saket Saurabh, Institute of Mathematical Sciences, India and University of Bergen, Norway; Jie Xue, New York University-Shanghai, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164538" target="_blank">Breaking Two Barriers for Dynamic Planar Reachability</a><br/><span class="author">Adam Karczmarz and Michal Wlodarczyk, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164080" target="_blank">Pack, Remove, Reserve: Online Knapsack with Second Thoughts</a><br/><span class="author">Hans-Joachim Böckenhauer, Dennis Komm, Emanuel Skodinis, Moritz Stocker, and Philip Whittington, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166275" target="_blank">Potential Hessian Ascent III: Sampling the Sherrington–Kirkpatrick Model at $\beta &lt; 1/2$</a><br/><span class="author">Jonathan Shi, Unaffiliated; Ewan Davies, Colorado State University, U.S.; Holden Lee, Johns Hopkins University, U.S.; Juspreet Singh Sandhu, Colorado State University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164129" target="_blank">Fast Length-Squared Sampling for Positive-Semidefinite Matrices</a><br/><span class="author">Rajarshi Bhattacharjee, University of Michigan, U.S.; Ethan N. Epperly, University of California, Berkeley, U.S.; Cameron Musco, University of Massachusetts, Amherst, U.S.; Aaron Tian, University of Michigan, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166283" target="_blank">Explicit Capacity-Achieving Quantum Ldpc Codes List-Decodable in Near-Linear Time</a><br/><span class="author">Abhi Shukul, William Gay, and Fernando Granha Jeronimo, University of Illinois Urbana-Champaign, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166222" target="_blank">Peeling Half the Onion: Embedding $k$-Outerplanar Graphs into $\ell_1$ and Trees with a Polynomial Distortion (in $k$)</a><br/><span class="author">Hsien-Chih Chang and Jonathan Conroy, Dartmouth College, U.S.; William Eliot, Hung Le, and Vinayak Vinayak, University of Massachusetts, Amherst, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165702" target="_blank">Nearly Optimal Multi-Failure Directed Replacement Paths</a><br/><span class="author">Ran Duan, Tsinghua University, P. R. China; Tianxing Ding, Nanjing University, China; Haoran Wu, Tsinghua University, P. R. China; Tianyi Zhang, Nanjing University, China; Zhendong Zhou, Tsinghua University, P. R. China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166021" target="_blank">Multi-Level Aggregation Via Dual Fitting: An $O(D)$-Competitive Algorithm</a><br/><span class="author">Manish Purohit and Sara Ahmadian, Google Research, U.S.; Shuchi Chawla, University of Texas at Austin, U.S.; Ravi Kumar, Google, Inc., U.S.; Shirley Zhang, Harvard University and Google, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166077" target="_blank">Well-Conditioned Oblivious Perturbations in Linear Space</a><br/><span class="author">Shabarish Chenakkod and Michal Derezinski, University of Michigan, U.S.; Xiaoyu Dong, National University of Singapore, Singapore; Mark Rudelson, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166279" target="_blank">Sublinear Algorithms for Estimating the Number of Hyperedges in Arbitrary Hypergraphs</a><br/><span class="author">Cooper Laporte and Deeparnab Chakrabarty, Dartmouth College, U.S.; Comandur Seshadhri, University of California, Santa Cruz, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164138" target="_blank">Adaptive Two-Way Codes for Binary Erasures</a><br/><span class="author">Raghuvansh R. Saxena, Tata Institute of Fundamental Research, India</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166236" target="_blank">Algorithms for Simultaneous Flip Distance Between Triangulations of Polygons</a><br/><span class="author">Jie Xue, New York University-Shanghai, China; Akanksha Agrawal, Indian Institute of Tecnology Madras, India; Tanmay Inamdar, Indian Institute of Technology Jodhpur, India</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166046" target="_blank">Spanning Tree Covers for Path-Separable Graphs: Trading Stretch for Size</a><br/><span class="author">Michael Elkin and Idan Shabat, Ben-Gurion University of the Negev, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166251" target="_blank">A Tight Lower Bound for Malicious Online Bipartite Matching with Limited Recourse Budget</a><br/><span class="author">Julia Baligacs, University of Oxford, United Kingdom; Bartlomiej Bosek, Jagiellonian University, Poland; Pawel Putra, University of Warsaw, Poland; Marek Sokolowski, ETH Zurich, Switzerland; Anna Zych-Pawlewicz, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166261" target="_blank">Trickle-Down Theorems Via C-Lorentzian Polynomials Ii: Pairwise Spectral Influence and Improved Dobrushin's Condition</a><br/><span class="author">Jonathan Leake, University of Waterloo, Canada; Shayan Oveis Gharan, University of Washington, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166198" target="_blank">Condition-Number-Independent Sparse Linear Regression on Random Supports</a><br/><span class="author">Ying Feng, Massachusetts Institute of Technology, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">3:55 PM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr>
+<td class="session-time">4:20 PM - 6:20 PM</td>
+<td class="session-title" colspan="10">CP47 SODA: Dynamic Algorithms<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP48 SODA: Online Learning<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP49 SODA: Privacy and Learning<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP50 SODA: Randomized Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP51 SOSA: Graph Algorithms<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP52 SOSA: Online Algorithms<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166034" target="_blank">Tree Edit Distance: Near-Linear-Time Approximate, Sublinear, and Dynamic</a><br/><span class="author">Bingbing Hu, University of California, San Diego, U.S.; Tomasz Kociumaka, Max-Planck Institute for Informatics, Germany; Jakob Nogler, Massachusetts Institute of Technology, U.S.; Barna Saha, University of California, San Diego, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166102" target="_blank">Asymptotically Optimal Regret for Reinforcement Learning Without Horizon Dependence</a><br/><span class="author">Runlong Zhou, University of Washington, U.S.; Zihan Zhang, Hong Kong University of Science and Technology, Hong Kong; Maryam Fazel and Simon Du, University of Washington, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166133" target="_blank">Private Approximation of Graph Spectra and Cuts Via Spectral Amplifiers</a><br/><span class="author">Zongrui Zou, Nanjing University, China; Chenglin Fan, Sorbonne University, France; Jingcheng Liu, Nanjing University, China; Pan Peng and Hangyu Xu, University of Science and Technology of China, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166287" target="_blank">Spectral Gap for the Binary Fixed-Margin Swap Chain</a><br/><span class="author">Guanyang Wang, Rutgers University, U.S.; Weibo Fu, Princeton University, U.S.; Qian Qin, University of Minnesota, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165934" target="_blank">A Note on the Hardness of Partially Dynamic Max Flow</a><br/><span class="author">Benyu Wang and Thatchaphol Saranurak, University of Michigan, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166082" target="_blank">A Tight Bound on Online Vertex Cover under Edge Arrivals</a><br/><span class="author">Zhihao Tang, Shanghai University of Finance and Economics, China; Yuhao Zhang, Shanghai Jiaotong University, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">4:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166025" target="_blank">Dynamic $(\Delta+1)$-Coloring Against An Adaptive Adversary: Faster, Simpler, Worst-Case, and Bounded Recourse</a><br/><span class="author">Yuval Gil, CISPA Helmholtz Center for Information Security, Germany; Magnus M. Halldorsson, Reykjavik University, Iceland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165697" target="_blank">Quantum Multi-Armed Bandits and Linear Bandits: Lower Bounds and Algorithms</a><br/><span class="author">Maoli Liu, The Chinese University of Hong Kong, Hong Kong; Zhuohua Li, Xidian University, China; John Lui, Chinese University of Hong Kong, Hong Kong</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165798" target="_blank">Near-Optimal Generalized Private Testing</a><br/><span class="author">Anamay Chaturvedi, Institute of Science and Technology, Austria; Monika Henzinger, Institute of Science and Technology Austria, Austria; Jalaj Upadhyay, Rutgers University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166264" target="_blank">Nonlinear Exchange Dynamics for Independent Sets</a><br/><span class="author">Mehrad Abbaszadeh Minab, Georgia Institute of Technology, U.S.; Pietro Caputo, Università degli Studi Roma Tre, Italy; Zongchen Chen, Georgia Institute of Technology, U.S.; Mario Morellini, Università degli Studi Roma Tre, Italy; Alistair Sinclair, University of California, Berkeley, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166203" target="_blank">Differentially Private All Pairs Min Cut Values</a><br/><span class="author">Yinzhan Xu, University of California, San Diego, U.S.; Anders Aamand, Rice University, U.S.; Justin Y. Chen, Massachusetts Institute of Technology, U.S.; Mina Dalirrooyfard, Morgan Stanley, U.S.; Slobodan Mitrovic, University of California, Davis ; Sandeep Silwal, University of Wisconsin-Madison, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166059" target="_blank">A Simple Proof of the Exact $(H_{k-1} + 1)$ Competitive Ratio for Explainable $\ell_1$ Clustering</a><br/><span class="author">Konstantin Makarychev, Northwestern University, U.S.; Yury Makarychev, Toyota Technological Institute at Chicago, U.S.; Ilias Papanikolaou, Northwestern University, U.S.; Liren Shan, Toyota Technological Institute at Chicago, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166211" target="_blank">Dynamic $(\Delta + 1)$ Vertex Coloring with Adaptive Adversaries: Entropy Compression to the Rescue</a><br/><span class="author">Sepehr Assadi and Helia Yazdanyar, University of Waterloo, Canada</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166317" target="_blank">The Complexity of Computing Coarse Correlated Equilibria in Markov Games with a Single Controller</a><br/><span class="author">Gabriele Farina, Massachusetts Institute of Technology, U.S.; Andreas Kontogiannis, National Technical University of Athens, Greece; Ioannis Panageas, University of California, Irvine, U.S.; Vasileios Pollatos, NKUA and Athena Research Center, Greece</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166015" target="_blank">Subgraph Counting with Local Node Differential Privacy</a><br/><span class="author">Anatoly Zavyalov, Sofya Raskhodnikova, Adam Smith, and Connor Wagaman, Boston University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166089" target="_blank">Uniformity Testing for the Monomer-Dimer Model</a><br/><span class="author">Qiping Yang, University of Sydney, Australia; Yuichi Yoshida, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164065" target="_blank">Faster Pseudo-Deterministic Minimum Cut</a><br/><span class="author">Yotam Kenneth-Mordoch, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164127" target="_blank">Simple Analyses of List Update Algorithms</a><br/><span class="author">Shahin Kamali, York University, Canada</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166256" target="_blank">Truly Sublinear Dynamic $(\min, +)$-Convolution and Matrix Multiplication</a><br/><span class="author">Danny Mittal, University of Maryland, U.S.; Saeed Seddighin, Toyota Technological Institute at Chicago, U.S.; MohammadTaghi Hajiaghayi, University of Maryland, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166315" target="_blank">Query Complexity of Multidimensional Cdf Learning: The Power and Limits of One-Bit Feedback</a><br/><span class="author">Wei Tang, Chinese University of Hong Kong, Hong Kong; Yifan Wang, Google Research, U.S.; Mengxiao Zhang, University of Iowa, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165689" target="_blank">Improved Error Bounds for Pure Differentially Private Continual Counting Via Matrix Factorization</a><br/><span class="author">Pavel Arkhipov, Institute of Science and Technology, Austria; Nikita Kalinin, Institute of Science and Technology Austria, Austria; Vladimir Kolmogorov, Institute of Science and Technology, Austria</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166116" target="_blank">Sampling Sphere Packings with Continuum Glauber Dynamics</a><br/><span class="author">Aiya Kuchukova, Santosh Vempala, and Daniel J. Zhang, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166269" target="_blank">Optimal Bounds for Differentially Private All Pairs Shortest Paths</a><br/><span class="author">Anders Aamand, Rasmus Pagh, and Lukas Retschmeier, University of Copenhagen, Denmark</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164169" target="_blank">Simple Deterministic Linear-Time Median Finding (Without Recursion)</a><br/><span class="author">Timothy M. Chan, University of Illinois Urbana-Champaign, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">5:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166295" target="_blank">Dynamic Domination and Independence in Sparse Graphs</a><br/><span class="author">Michał Pilipczuk, University of Warsaw, Poland; Bartlomiej Bosek, Jagiellonian University, Poland; Wojciech Nadara and Anna Zych-Pawlewicz, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166270" target="_blank">Bandit Pca with Minimax Optimal Regret</a><br/><span class="author">Moïse Blanchard and Dmitrii Ostrovskii, Georgia Institute of Technology, U.S.; Aadirupa Saha, University of Illinois at Chicago, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166042" target="_blank">Answering Private Semialgebraic Queries Via Ham Sandwich Cuts and Mirror Descent</a><br/><span class="author">Sky Y. Li and Aleksandar Nikolov, University of Toronto, Canada</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164118" target="_blank">Sampling Permutations Satisfying Constraints within the Lopsided Local Lemma Regime</a><br/><span class="author">Kun He, Renmin University of China, China; Guoliang Qiu, Independent Researcher; Xiaoming Sun, Chinese Academy of Sciences, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164003" target="_blank">The Power of Local Marginals: An $O(\varepsilon^{-1})$-Aspect-Ratio Reduction for Dynamic Weighted Matching</a><br/><span class="author">Jiale Chen, Stanford University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166293" target="_blank">Superlogarithmic-Rank Matrix Rigidity for the Walsh-Hadamard Transform</a><br/><span class="author">Josh Alman, Columbia University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">6:00</td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165738" target="_blank">A Family of Well-Behaved Multiflow Instances</a><br/><span class="author">Joseph Poremba and F. Bruce Shepherd, University of British Columbia, Canada</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165727" target="_blank">Tight Analysis for Online Generalized Network Design with Power Functions</a><br/><span class="author">Yanzhi Li and Karl Li, University of Michigan, Ann Arbor, U.S.; Viswanath Nagarajan, University of Michigan, U.S.</span></td>
+</tr>
+<tr><td class="conf-time"></td><td class="conf-day" colspan="60">Wednesday, January 27</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-meal" colspan="60">Continental Breakfast</td></tr>
+<tr><td class="conf-time">8:30 AM</td><td class="conf-event" colspan="60">Registration</td></tr>
+<tr>
+<td class="session-time">9:00 AM - 11:00 AM</td>
+<td class="session-title" colspan="10">CP53 SODA: Approximation Algorithms<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP54 SODA: Discrete and Random Structures<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP55 SODA: Lower Bounds and Complexity Theory<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP56 SODA: Parallel and Distributed Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP57 SOSA: Graph Algorithms<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP58 SOSA: Game Theory<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166114" target="_blank">Approximate Maximum Matching with Polylogarithmic Sensitivity</a><br/><span class="author">Zihan Zhang and Yuichi Yoshida, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166070" target="_blank">Finding Short Paths on Simple Polytopes</a><br/><span class="author">Alexander E. Black, Bowdoin College, U.S.; Raphael Steiner, ETH Zurich, Switzerland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164112" target="_blank">Optimal Unambiguous Dnfs and Alon-Saks-Seymour</a><br/><span class="author">Chirag Pabbaraju, Stanford University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164163" target="_blank">Faster Parallel Batch-Dynamic Algorithms for Low Out-Degree Orientation</a><br/><span class="author">Guy Blelloch and Andrew C. Brady, Carnegie Mellon University, U.S.; Laxman Dhulipala, University of Maryland, College Park, U.S.; Jeremy Fineman, Georgetown University, U.S.; Kishen Gowda and Chase Hutton, University of Maryland, College Park, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165949" target="_blank">Truly Work-Efficient Parallel Deterministic $(\Delta+1)$-Coloring and Maximal Independent Set</a><br/><span class="author">Chase Hutton, University of Maryland, College Park, U.S.; Adam Melrod, Harvard University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166072" target="_blank">An Optimal Deterministic Algorithm for Finding a Strict Saddlepoint</a><br/><span class="author">Justin Dallant, Technische Universität Dresden, Germany</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164004" target="_blank">Bicriteria Approximate Navigable Graphs in General Metrics</a><br/><span class="author">Hongyi Chen and Tianyi Zhang, Nanjing University, China</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166273" target="_blank">Two-Sparse Finite-Sum Optimization</a><br/><span class="author">Shunhua Jiang, ETH Zurich, Switzerland; Lawrence Li, University of Toronto, Canada; Aaron Sidford and Chenyi Zhang, Stanford University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164062" target="_blank">Tropical Circuits with Scalar Multiplication Gates</a><br/><span class="author">Christoph Hertrich and Moritz Stargalla, University of Technology Nuremberg, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164115" target="_blank">Beating Quadratic Time-Message Trade-off in Distributed Minimum Spanning Tree Construction</a><br/><span class="author">Taisuke Izumi, Naoki Kitamura, and Toshimitsu Masuzawa, The University of Osaka, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165270" target="_blank">A Simple Algorithm for Computing Hamilton Paths on Independent Set Polytopes</a><br/><span class="author">Jean Cardinal, Université Libre de Bruxelles, Belgium; Pia Herkenrath, Torsten Mütze, and Francesco Verciani, Universität Kassel, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165830" target="_blank">Approximating Combinatorial Contracts with Arbitrary Costs</a><br/><span class="author">Hanyu Li, Peking University, China; Xiaotie Deng, City University of Hong Kong and Peking University, China; Chenghua Liu, Chinese Academy of Sciences, China</span></td>
+</tr>
+<tr>
+<td class="conf-time">9:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166112" target="_blank">Almost-Uniform Edge Sampling: Leveraging Independent-Set and Local Graph Queries</a><br/><span class="author">Tomer Adar, Tel Aviv University, Israel; Amit Levi, University of Haifa, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164116" target="_blank">Constant Delay Gray Code Enumeration of Ideals and Antichains in Posets</a><br/><span class="author">Sofia Brenner, Universität Leipzig, Germany; Jiri Fink and Petr Hladík, Charles University, Czech Republic</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166128" target="_blank">When Are Monomial Symmetric Polynomials Hard?</a><br/><span class="author">Markus Bläser, Saarland University, Germany; Radu Curticapean, University of Regensburg, Germany and IT University of Copenhagen, Denmark; Sagnik Dutta, Max Planck Institute for Informatics, Germany; Gorav Jindal, Universität Regensburg, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164122" target="_blank">Dynamic Graph Coloring: Sequential, Parallel, and Distributed</a><br/><span class="author">Jaehyun Koo and Mohsen Ghaffari, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165804" target="_blank">A Simple Algorithm for the Directed Multiple Source Replacement Paths Problem</a><br/><span class="author">Kaito Harada, Osaka University, Japan; Taisuke Izumi, The University of Osaka, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165971" target="_blank">Pessimal Elections for Approximately Dominating Sets</a><br/><span class="author">Moses Charikar, Stanford University, U.S.; Prasanna Ramakrishnan, Harvard University, U.S.; Kangning Wang, Rutgers University, U.S.</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:00</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166018" target="_blank">A Characterization of One-Sided Error Testable Graph Properties in Bounded Degeneracy Graphs</a><br/><span class="author">Amit Levi, University of Haifa, Israel; Oded Lachish, University of London, United Kingdom; Ilan I. Newman, Haifa University, Israel; Felix Reidl, Birkbeck, University of London, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166016" target="_blank">Polynomial-Time Computation of $\ell_p$-Contraction Fixed Points for Even $p$</a><br/><span class="author">Constantinos Daskalakis and Gabriele Farina, Massachusetts Institute of Technology, U.S.; Brian H. Zhang</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165799" target="_blank">Arithmetic Circuit Lower Bounds from Sumset Expansion</a><br/><span class="author">Anand Kumar Narayanan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166071" target="_blank">Name-Independent Compact Oblivious Routing</a><br/><span class="author">Willem Fletcher, Brown University, U.S.; Bernhard Haeupler, ETH Zurich, Switzerland; D Ellis Hershkowitz, Brown University, U.S.; Yiting Wang, Institute of Science and Technology Austria, Austria; Richard Huang, Brown University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164002" target="_blank">Biclique Decompositions from Welzl Orders</a><br/><span class="author">Yelena Yuditsky, University of Leeds, United Kingdom; Jean Cardinal, Université Libre de Bruxelles, Belgium; Rose McCarty, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164121" target="_blank">Strategy Recovery for Mean-Payoff Games Is As Hard As Solving Them from Scratch</a><br/><span class="author">Dani Dorfman and Uri Zwick, Tel Aviv University, Israel</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:20</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166262" target="_blank">Single-Pass Streaming CSPs Via Two-Tier Sampling</a><br/><span class="author">Amir Azarmehr, Northeastern University, U.S.; Soheil Behnezad, Northeastern University, U.S.; Shane Ferrante, Northeastern University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166069" target="_blank">Any Proof of Polynomial Hirsch Must Be Completely Incoherent</a><br/><span class="author">Alexander E. Black, Bowdoin College, U.S.; Lei Xue, Colby College, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165691" target="_blank">Boolean PCSPs Through The Lens Of Fourier Analysis</a><br/><span class="author">Demian Banakh, Jagiellonian University, Poland; Katzper Michno, University of Warsaw, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166214" target="_blank">Hardness Results for Approximate Distance Labeling in Sparse Graphs</a><br/><span class="author">Ariel Korin and Tsvi Kopelowitz, Bar Ilan University, Israel; Liam Roditty, Bar-Ilan University, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166219" target="_blank">Faster and Simpler Traversal of 0/1-Polytopes</a><br/><span class="author">Jirí Fink, Charles University, Czech Republic; Petr Hladík, Charles University, Czech Republic; Arturo Merino, University of Chile, Chile; Ondrej Micka, Charles University, Prague, Czech Republic; Torsten Mütze, Universität Kassel, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166141" target="_blank">Trading Prophets: A Single Sample Suffices</a><br/><span class="author">Or Vardi, Yossi Azar, and Niv Buchbinder, Tel Aviv University, Israel</span></td>
+</tr>
+<tr>
+<td class="conf-time">10:40</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165869" target="_blank">Approximating Minimum Spanning Trees in Metrics under Semi-Random Corruptions</a><br/><span class="author">Aditya Anand, Max Planck Institute for Informatics, Germany; Anupam Gupta, New York University, U.S.; Rajesh Jayaram, Google Research, U.S.; Euiwoong Lee, University of Michigan, U.S.; Ali Vakilian, Rutgers University, U.S.</span></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166235" target="_blank">Toward a Uniform Algorithm and Uniform Reduction for Constraint Problems</a><br/><span class="author">Libor Barto, Maximilian Hadek, and Dmitriy Zhuk, Charles University, Czech Republic</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166139" target="_blank">Fast Distributed $(\Delta + 1)$-Edge Coloring in Bipartite Graphs</a><br/><span class="author">Yann Bourreau, Sebastian Brandt, and Ananth Narayanan, CISPA Helmholtz Center for Information Security, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166178" target="_blank">Maximum Matching on Regular Nonbipartite Graphs</a><br/><span class="author">Varsha Dani, Rochester Institute of Technology, U.S.; Thomas P. Hayes, University at Buffalo, U.S.; Seth Pettie, University of Michigan, Ann Arbor, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165834" target="_blank">Tree Plurality Veto: Voting in Few Rounds with Efficient Communication and Low Metric Distortion</a><br/><span class="author">Gabriel Chen, Yu Cheng, and Alice Wang, Brown University, U.S.</span></td>
+</tr>
+<tr><td class="conf-time">11:00 AM</td><td class="conf-event" colspan="60">Coffee Break</td></tr>
+<tr><td class="conf-time">11:25 AM</td><td class="keynote" colspan="60">IP3 Are We Cooked?<br/><i>Scott Aaronson (University of Texas at Austin, U.S.)</i></td></tr>
+<tr><td class="conf-time">12:25 PM</td><td class="conf-meal" colspan="60">Lunch</td></tr>
+<tr>
+<td class="session-time">1:55 PM - 3:55 PM</td>
+<td class="session-title" colspan="10">CP59 SODA: Algorithmic Game Theory<br/><span class="room">Liberty A - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP60 SODA: Graph Algorithms<br/><span class="room">Liberty B - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP61 SODA: Lower Bounds and Complexity Theory<br/><span class="room">Liberty C - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP62 SODA: Online Algorithms<br/><span class="room">Liberty D - Ballroom Level</span></td>
+<td class="session-title" colspan="10">CP63 SOSA: Sublinear Algorithms<br/><span class="room">Freedom GH - Mezzanine Level</span></td>
+<td class="session-title" colspan="10">CP64 SOSA: Approximation and Hardness<br/><span class="room">Freedom EF - Mezzanine Level</span></td>
+</tr>
+<tr>
+<td class="conf-time">1:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164150" target="_blank">Go under Chinese Rules with a Succinct Game History Is Complete for Exponential Space</a><br/><span class="author">Markus Bläser and Felix Czerner, Saarland University, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166140" target="_blank">Forbidding Anticomplete Planar Minors: Induced Erdos–Pósa Property and Maximum Independent Set in QP</a><br/><span class="author">Maria Chudnovsky, Princeton University, U.S.; Amadeus Reinald, University of Warsaw, Poland; Stéphan Thomassé, École Normale Supérieure de Lyon, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166115" target="_blank">Sensitivity Lower Bounds Via Locally Testable Codes</a><br/><span class="author">Zihan Zhang and Yuichi Yoshida, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166250" target="_blank">Efficient Algorithms for Subadditive Combinatorial Allocations</a><br/><span class="author">Rian Neogi, University of Waterloo, Canada; Calum MacRury and Siddharth Sundaram, Georgia Institute of Technology, U.S.; Kanstantsin Pashkovich and Chaitanya Swamy, University of Waterloo, Canada; Sahil Singla, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164066" target="_blank">Deterministic Global Minimum Cut Using $\tilde{O}(n^{3/2})$ Cut Queries</a><br/><span class="author">Yotam Kenneth-Mordoch, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166066" target="_blank">A Simple $(2+\epsilon)$-Approximation for Knapsack Interdiction</a><br/><span class="author">Noah Weninger, Universität Trier, Germany</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165811" target="_blank">Smoothed Analysis of Policy Iteration and Value Iteration for Deterministic Discounted and Mean-Payoff Games Played on Any Graph</a><br/><span class="author">Mateusz Skomra, LAAS-CNRS, Toulouse, France; Bruno Loff, Universidade de Lisboa, Portugal</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166254" target="_blank">Asymptotic Dimension of Graphs Excluding An Induced Or Fat Minor</a><br/><span class="author">Piotr Micek, Jagiellonian University, Poland; Robert Hickingbotham, Université Libre de Bruxelles, Belgium; Freddie Illingworth, University College London, United Kingdom; Bartosz Walczak, Jagiellonian University, Krakow, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166020" target="_blank">Space-Entropy Lower Bounds for Random Sampling</a><br/><span class="author">Thomas L. Draper and Feras Saad, Carnegie Mellon University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166316" target="_blank">Nearly Tight Bounds for Asymmetric Trading Prophets Via Two-Sided OCRS</a><br/><span class="author">Gagan Aggarwal, Google Research, U.S.; Anupam Gupta, New York University, U.S.; Yifan Wang and Mingfei Zhao, Google Research, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166289" target="_blank">Distribution-Free Halfspace Testing with Samples</a><br/><span class="author">Xi Chen and Renato Ferreira Pinto JR., Columbia University, U.S.; Nathan Harms, University of British Columbia, Canada; Shyamal Patel, University of Texas at Austin, U.S.; Rocco Servedio, Columbia University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166294" target="_blank">An Optimal Algorithm for Binary Closest String</a><br/><span class="author">Mursalin Habib, Rutgers University, U.S.; Nick Fischer, Max Planck Institute for Informatics, Germany</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166341" target="_blank">Breaking the 1/3 Barrier for Approximate Nash Equilibria in Symmetric Bimatrix Games</a><br/><span class="author">Ashkan Soleymani, Patrick Jaillet, and Gabriele Farina, Massachusetts Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166110" target="_blank">Revisiting Separators in String Graphs, Region Intersection Graphs, and Induced-Minor-Free Graphs</a><br/><span class="author">James Davies, University of Leipzig, Germany; Pawel Rzążewski, Warsaw Institute of Technology, Poland; Jack Spalding-Jamieson, Independent Researcher; Bartosz Walczak, Jagiellonian University, Krakow, Poland</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166322" target="_blank">Multi-Pass Streaming Lower Bounds for Uniformity Testing</a><br/><span class="author">Xin Lyu, University of California, Berkeley, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165959" target="_blank">Online Allocation Using Few Samples</a><br/><span class="author">Matthew Faw, Google Research, U.S.; Sahil Singla, Georgia Institute of Technology, U.S.; Yifan Wang, Google Research, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166049" target="_blank">Randomized Algorithms for Learning Partitions with Near Optimal Query Complexity in Constant Rounds</a><br/><span class="author">Deeparnab Chakrabarty, Dartmouth College, U.S.; Aditi Dudeja, Chinese University of Hong Kong, Shenzhen, China; David Saulpic, CNRS and Universite Paris Cite, France</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=163944" target="_blank">A Tight Bound for Facial Distance Patterns in Planar Graphs</a><br/><span class="author">Viktor Fredslund-Hansen, Unaffiliated; Shay Mozes, Interdisciplinary Center Herzliya, Israel; Oren Weimann, University of Haifa, Israel</span></td>
+</tr>
+<tr>
+<td class="conf-time">2:55</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166074" target="_blank">The Complexity of Multiplayer Colonel Blotto Games with Player-Specific Values</a><br/><span class="author">Abheek Ghosh and Martin Bichler, Technische Universität München, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166258" target="_blank">Adjacency Labelling for Proper Minor-Closed Graph Classes</a><br/><span class="author">Piotr Micek, Jagiellonian University, Poland; Vida Dujmovic, University of Ottawa, Canada; Cyril Gavoille, University of Bordeaux, France; Gwenaël Joret, Université Libre de Bruxelles, Belgium; Pat Morin, Carleton University, Canada; David Wood, Monash University, Australia</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166200" target="_blank">Query Complexity of Testing Structured Parenthesis Languages</a><br/><span class="author">Tim Jackman, Diptaksho Palit, and Sofya Raskhodnikova, Boston University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166227" target="_blank">Philosopher and Prophet Inequalities for Divisible Items</a><br/><span class="author">Thiago Oliveira, Mohit Singh, and Sahil Singla, Georgia Institute of Technology, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166036" target="_blank">Reachability in Directed Acyclic Graphs with Near-Linear Cut Queries</a><br/><span class="author">Sanjeev Khanna, New York University, U.S.; Aaron Putterman, Harvard University, U.S.; Junkai Song, New York University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164061" target="_blank">Tight Inapproximability of Max Independent Set in Triangle-Free Graphs</a><br/><span class="author">Édouard Bonnet, CNRS and ENS Lyon, France; Michał Pilipczuk, University of Warsaw, Poland</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:15</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166037" target="_blank">The Computational Complexity of Team Zero-Sum Games</a><br/><span class="author">Ioannis Anagnostides, Carnegie Mellon University, U.S.; Ioannis Panageas, University of California, Irvine, U.S.; Tuomas Sandholm, Carnegie Mellon University, U.S.; Jingming Yan, University of California, Irvine, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165950" target="_blank">Odd Faces As A Parameter For Maximum Independent Set In Embedded Graphs</a><br/><span class="author">Caleb McFarland, Georgia Institute of Technology, U.S.; Samuel Fiorini, Université Libre de Bruxelles, Belgium; Stefan Kober, London School of Economics and Political Science, United Kingdom</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165725" target="_blank">Near-Optimal Bounds for Testing Residual-String Equality and Parenthesis Languages</a><br/><span class="author">Hadar Strauss, Weizmann Institute of Science, Israel</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165733" target="_blank">Consistency-Robustness Tradeoffs for Online Bipartite Allocation with Multiple Stages</a><br/><span class="author">Alexander Lindermayr, Technische Universität Berlin, Germany; Nicole Megow and Lauren Paul, Universität Bremen, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166292" target="_blank">Simple and Improved Sublinear Time Algorithms for Maximum Matching</a><br/><span class="author">Alma Ghafari, Northeastern University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=164063" target="_blank">Fake It Until You Make It: Linear-Time Verification of Rings and Fields</a><br/><span class="author">Youlong Ding, Hebrew University of Jerusalem, Israel</span></td>
+</tr>
+<tr>
+<td class="conf-time">3:35</td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166026" target="_blank">Algorithms with Smoothed Polynomial-Time Complexity for Deterministic Discounted-Sum and Mean-Payoff Games.</a><br/><span class="author">Ali Asadi, Krishnendu Chatterjee, and Ruichen Luo, Institute of Science and Technology, Austria</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=165793" target="_blank">Three-Edge-Coloring Apex Cubic Graphs and Beyond</a><br/><span class="author">Yuta Inoue, University of Tokyo, Japan; Ken-ichi Kawarabayashi, National Institute of Informatics, Japan; Rintaro Matsuo and Atsuyuki Miyashita, University of Tokyo, Japan; Bojan Mohar, Simon Fraser University, Canada; Tomohiro Sonobe, National Institute of Informatics, Japan</span></td>
+<td class="paper" colspan="10"></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166054" target="_blank">Online Algorithms with a Sample: Tight Bounds and Adversarial Robustness</a><br/><span class="author">Anish S. Hebbar, Duke University, U.S.; Ravi Kumar, Google, Inc., U.S.; Roie Levin, Tel Aviv University, Israel; Joseph Naor, Technion Israel Institute of Technology, Israel; Debmalya Panigrahi, Duke University, U.S.</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166196" target="_blank">Testing Connectedness and Edge Connectedness</a><br/><span class="author">Diptaksho Palit, Ramesh Krishnan S. Pallavoor, and Sofya Raskhodnikova, Boston University, U.S.; Nithin Varma, University of Cologne, Germany</span></td>
+<td class="paper" colspan="10"><a class="paper-title" href="https://meetings.siam.org/sess/dsp_talk.cfm?p=166119" target="_blank">Towards Lower Bounds for Geometric Spanners in High Dimension</a><br/><span class="author">Robert Krauthgamer and Nir Petruschka, Weizmann Institute of Science, Israel</span></td>
+</tr>
+</table><script>
+document.addEventListener('DOMContentLoaded', function() {
+  const STATE_KEY = 'soda2026-talk-states'; // { [talkId]: 1 (gray) | 2 (yellow) }
+  const MODE_KEY  = 'soda2026-tier-mode';  // "1" | "2"
+
+  function safeJsonParse(text, fallback) {
+    try { return JSON.parse(text); } catch(e) { return fallback; }
+  }
+
+  let states = safeJsonParse(localStorage.getItem(STATE_KEY) || '{}', {});
+  // Migrate legacy one-tier selections (boolean map) if present
+  if (Object.keys(states).length === 0) {
+    const legacy = safeJsonParse(localStorage.getItem('soda2026-selected-talks') || '{}', {});
+    Object.keys(legacy || {}).forEach(id => { if (legacy[id]) states[id] = 1; });
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(states)); } catch(e) {}
+  }
+  let mode = localStorage.getItem(MODE_KEY) || '1';
+
+  const toggleBtn = document.getElementById('tier-toggle');
+
+  function renderAll() {
+    document.querySelectorAll('td.paper.selectable').forEach(cell => {
+      const id = cell.dataset.talkId;
+      if (!id) return;
+      const savedRaw = states[id];
+      const savedNum = (savedRaw === true) ? 1 : Number(savedRaw);
+      const saved = (savedNum === 1 || savedNum === 2) ? savedNum : 0;
+      const view = (mode === '1' && saved === 2) ? 1 : saved;
+      applyCellState(cell, view);
+    });
+  }
+
+  function setMode(nextMode) {
+    mode = String(nextMode) === '2' ? '2' : '1';
+    try { localStorage.setItem(MODE_KEY, mode); } catch(e) {}
+
+    const pressed = mode === '2';
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('pressed', pressed);
+      toggleBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    }
+
+    // Re-render cells for the active mode without mutating saved states
+    renderAll();
+  }
+
+  function getCellState(cell) {
+    if (cell.classList.contains('tier2')) return 2;
+    if (cell.classList.contains('selected')) return 1;
+    return 0;
+  }
+
+  function applyCellState(cell, s) {
+    if (s === 2) {
+      cell.classList.add('selected');
+      cell.classList.add('tier2');
+    } else if (s === 1) {
+      cell.classList.add('selected');
+      cell.classList.remove('tier2');
+    } else {
+      cell.classList.remove('selected');
+      cell.classList.remove('tier2');
+    }
+  }
+
+  // Wire cells
+  document.querySelectorAll('td.paper').forEach(cell => {
+    const link = cell.querySelector('a.paper-title');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const match = href.match(/p=(\d+)/);
+    if (!match) return;
+
+    const talkId = match[1];
+    cell.classList.add('selectable');
+    cell.dataset.talkId = talkId;
+
+    const savedRaw = states[talkId];
+    const savedNum = (savedRaw === true) ? 1 : Number(savedRaw);
+    const saved = (savedNum === 1 || savedNum === 2) ? savedNum : 0;
+    const view = (mode === '1' && saved === 2) ? 1 : saved;
+    applyCellState(cell, view);
+
+    cell.addEventListener('click', function(e) {
+      if (e.target && e.target.tagName === 'A') return;
+
+      const current = getCellState(this);
+      let next = 0;
+
+      if (mode === '2') {
+        // none -> gray -> yellow -> none
+        next = (current === 0) ? 1 : (current === 1) ? 2 : 0;
+      } else {
+        // one-tier: none <-> gray
+        next = (current === 0) ? 1 : 0;
+      }
+
+      applyCellState(this, next);
+
+      const id = this.dataset.talkId;
+      if (!id) return;
+
+      if (next === 0) delete states[id];
+      else states[id] = next;
+
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(states)); } catch(e) {}
+    });
+  });
+
+  // Wire toggle button
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      setMode(mode === '2' ? '1' : '2');
+    });
+  }
+
+  // Initialize button + enforce collapse if needed
+  setMode(mode);
+});
+</script>
+<div id="tier-toggle-container">
+<button aria-pressed="false" class="tier-toggle" id="tier-toggle" type="button">Double Tier System</button>
+</div>
+</body></html>
